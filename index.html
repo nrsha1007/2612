@@ -1,17 +1,7 @@
-
-    
-    <!DOCTYPE html>
-<html lang="en">
-
+<!DOCTYPE html><html lang="en">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Happy Birthday, My Love ❤️</title>
-
-<style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Catch My Love ❤️</title><style>
 * {
     box-sizing: border-box;
 }
@@ -21,41 +11,113 @@ body {
     min-height: 100vh;
     background: #f7e9e5;
     font-family: Georgia, serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    color: #875b60;
+    text-align: center;
     overflow-x: hidden;
 }
 
-.container {
-    text-align: center;
-    width: 90%;
-    max-width: 400px;
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
-h2 {
-    color: #875b60;
-    font-size: 23px;
+.page.active {
+    display: flex;
+}
+
+h1 {
+    font-size: 30px;
     font-weight: normal;
 }
 
-.subtitle {
-    color: #a77b80;
-    font-size: 13px;
-    margin-bottom: 35px;
+h2 {
+    font-weight: normal;
+}
+
+p {
+    line-height: 1.7;
+}
+
+button {
+    border: none;
+    background: #a6535c;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+/* GAME */
+
+#gameArea {
+    width: 100%;
+    max-width: 420px;
+    height: 65vh;
+    min-height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: #fffaf7;
+    border-radius: 20px;
+    border: 2px solid #ead1ca;
+    margin-top: 15px;
+}
+
+.gameHeart {
+    position: absolute;
+    top: -60px;
+    font-size: 40px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    animation: fall linear forwards;
+}
+
+.gameHeart img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    clip-path: polygon(
+        50% 95%, 5% 45%, 5% 25%,
+        15% 10%, 30% 5%, 50% 25%,
+        70% 5%, 85% 10%, 95% 25%, 95% 45%
+    );
+}
+
+@keyframes fall {
+    to {
+        top: 110%;
+    }
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 420px;
+    font-size: 16px;
 }
 
 /* ENVELOPE */
 
 .envelope {
-    position: relative;
     width: 280px;
     height: 180px;
     background: #d9bda9;
-    margin: auto;
-    cursor: pointer;
+    position: relative;
     border-radius: 5px;
-    transition: 0.5s;
+    cursor: pointer;
+    margin: 30px auto;
 }
 
 .envelope::before {
@@ -67,7 +129,7 @@ h2 {
     border-right: 140px solid transparent;
     border-top: 110px solid #c9a994;
     transform-origin: top;
-    transition: 0.5s;
+    transition: .6s;
     z-index: 3;
 }
 
@@ -82,8 +144,8 @@ h2 {
     height: 30px;
     border-radius: 50%;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     z-index: 4;
 }
 
@@ -95,35 +157,42 @@ h2 {
 /* LETTER */
 
 .letter {
+    display: none;
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, 100%);
-    opacity: 0;
-    visibility: hidden;
-    width: 88%;
+    transform: translate(-50%, -50%);
+    width: 90%;
     max-width: 380px;
-    max-height: 75vh;
+    max-height: 80vh;
     overflow-y: auto;
     background: #fffdf8;
-    padding: 30px 23px;
-    border-radius: 5px;
-    box-shadow: 0 10px 35px #987c7c44;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px #987c7c55;
     text-align: left;
-    transition: 0.8s ease;
-    z-index: 5;
+    z-index: 20;
 }
 
 .letter.show {
-    transform: translate(-50%, -50%);
-    opacity: 1;
-    visibility: visible;
+    display: block;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .letter h3 {
     text-align: center;
     color: #a6535c;
-    font-size: 23px;
 }
 
 .letter p {
@@ -138,35 +207,20 @@ h2 {
     font-style: italic;
 }
 
-.hint {
-    margin-top: 30px;
-    color: #a77b80;
-    font-size: 12px;
-}
-
-/* LOVE PHOTO CONFETTI */
+/* PHOTO CONFETTI */
 
 .photo-heart {
     position: fixed;
-    width: 85px;
-    height: 85px;
-    z-index: 10;
+    width: 75px;
+    height: 75px;
     pointer-events: none;
-
+    z-index: 30;
     clip-path: polygon(
-        50% 95%,
-        5% 45%,
-        5% 25%,
-        15% 10%,
-        30% 5%,
-        50% 25%,
-        70% 5%,
-        85% 10%,
-        95% 25%,
-        95% 45%
+        50% 95%, 5% 45%, 5% 25%,
+        15% 10%, 30% 5%, 50% 25%,
+        70% 5%, 85% 10%, 95% 25%, 95% 45%
     );
-
-    animation: loveFloat 3.5s ease-out forwards;
+    animation: floatUp 3.5s ease-out forwards;
 }
 
 .photo-heart img {
@@ -175,158 +229,255 @@ h2 {
     object-fit: cover;
 }
 
-@keyframes loveFloat {
-
+@keyframes floatUp {
     0% {
-        transform: translateY(100px)
-        rotate(0deg) scale(0.3);
+        transform: translateY(0) rotate(0) scale(.3);
         opacity: 0;
     }
-
     20% {
         opacity: 1;
-        transform: translateY(0)
-        rotate(20deg) scale(1);
+        transform: translateY(-100px) rotate(20deg) scale(1);
     }
-
     100% {
-        transform: translateY(-650px)
-        rotate(360deg) scale(0.7);
+        transform: translateY(-650px) rotate(360deg) scale(.7);
         opacity: 0;
     }
-
 }
 
-</style>
+</style></head><body><!-- PAGE 1 --><section class="page active" id="intro"><h1>Hey, Birthday Boy! ♡</h1><p>
+I made a little something for you.<br>
+But first, you have to complete a challenge!
+</p><h1>💗</h1><p>Are you ready, sayang?</p><button onclick="startGame()">LET'S PLAY ♡</button>
 
-</head>
+</section><!-- PAGE 2 --><section class="page" id="gamePage"><h2>Catch My Love! 💗</h2><p>Catch 15 hearts to unlock your surprise.</p><div class="stats">
+    <span>Score: <b id="score">0</b>/15</span>
+    <span>Time: <b id="timer">30</b>s</span>
+</div><div id="gameArea"></div><p>Tap the falling hearts! ♡</p></section><!-- PAGE 3 --><section class="page" id="success"><h1>YAYYYYY! 🥹</h1><h1>💗💗💗</h1><p>
+You caught all my love!<br>
+Well done, birthday boy.
+</p><p>Your surprise is waiting for you...</p><button onclick="showEnvelope()">UNLOCK YOUR LETTER 💌</button>
 
-<body>
-
-<!-- MAIN PAGE -->
-
-<div class="container">
-
-<h2>Happy Birthday, Sayang ♡</h2>
-
-<p class="subtitle">
-A little something made just for you.
-</p>
-
-<div class="envelope"
-id="envelope"
-onclick="openLetter()">
-</div>
-
-<p class="hint">
-Tap the envelope to open ♡
-</p>
-
-</div>
-
-
-<!-- BIRTHDAY LETTER -->
-
-<div class="letter" id="letter">
-
-<h3>To My Favourite Person ♡</h3>
-    <h3>26-12-2026</h3>
-
-<p>
+</section><!-- PAGE 4 --><section class="page" id="envelopePage"><h2>A little letter for you ♡</h2><p>Tap the envelope, sayang.</p><div class="envelope" id="envelope"
+onclick="openLetter()"></div><p>Made with lots of love.</p></section><!-- BIRTHDAY LETTER --><div class="letter" id="letter"><h3>To My Favourite Person ♡</h3><p>
 Happy birthday, my babyyyyyy.
 My sweetest partner, my loved one,
 my favourite person, my future husband
 and the future father of my Gibran.
 My everything.
-</p>
-
-<p>
-Happy birthday, sayang.
-</p>
-
-<p>
+</p><p>Happy birthday, sayang.</p><p>
 Thank you for existing in my life.
 Thank you for always being there for me,
 even when you already have so much on your plate.
 Thank youuu for surviving 2026,
 even though this year hasn't been easy on you.
-</p>
-
-<p>
+</p><p>
 Congratulations on completing your
 10-month internship journey and finally
 finishing your degree with a Dean's List achievement.
 Alhamdulillah. I'm so proud of you.
-</p>
-
-<p>
+</p><p>
 I pray that you will always be protected by Him,
 surrounded by love, and blessed with endless rezeki.
 I pray that 2027 will be kinder to you.
-</p>
-
-<p>
+</p><p>
 I'm sorry for not always being a good partner
 and for constantly bebel-ing at you.
 But one thing for sure, I have always wanted
 nothing but the best for you.
-</p>
-
-<p>
+</p><p>
 I believe that sooner or later,
 if something is truly meant for you,
 it will find its way to you.
 And I will always believe in you, sayang.
-</p>
-
-<p>
+</p><p>
 Saya sayang awak.
 In every version of you.
 In every phase, through every high and low.
-</p>
-
-<p>
+</p><p>
 Thank you, yang, sebab ada.
 Sebab masih ada.
 And I pray that you will stay with me,
 not just today or tomorrow,
 but for as long as life allows us to.
-</p>
-
-<p>
+</p><p>
 You deserve every good thing this world has to offer.
-</p>
-
-<h3>I love you, always. ♡</h3>
-
-<p class="signature">
+</p><h3>I love you, always. ♡</h3><p class="signature">
 Sincerely,<br>
 mili comel ❤️
-</p>
+</p></div><script>
 
-</div>
-
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-// YOUR PHOTOS
+// ADD YOUR PHOTOS HERE
 
 const photos = [
-
     "images/photo1.jpg",
     "images/photo2.jpg",
     "images/photo3.jpg",
     "images/photo4.jpg",
     "images/photo5.jpg"
-
 ];
 
+let score = 0;
+let time = 30;
+let gameRunning = false;
+let timerInterval;
+let spawnInterval;
+
+function showPage(id) {
+
+    document.querySelectorAll(".page")
+    .forEach(page => page.classList.remove("active"));
+
+    document.getElementById(id)
+    .classList.add("active");
+
+}
+
+
+// START GAME
+
+function startGame() {
+
+    score = 0;
+    time = 30;
+    gameRunning = true;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("timer").textContent = time;
+
+    showPage("gamePage");
+
+    const area = document.getElementById("gameArea");
+    area.innerHTML = "";
+
+    spawnInterval = setInterval(createHeart, 650);
+
+    timerInterval = setInterval(() => {
+
+        time--;
+
+        document.getElementById("timer").textContent = time;
+
+        if (time <= 0) {
+
+            endGame();
+
+        }
+
+    }, 1000);
+
+}
+
+
+// CREATE FALLING HEARTS
+
+function createHeart() {
+
+    if (!gameRunning) return;
+
+    const heart = document.createElement("div");
+
+    heart.className = "gameHeart";
+
+    const usePhoto = Math.random() > 0.5;
+
+    if (usePhoto) {
+
+        const img = document.createElement("img");
+
+        img.src = photos[
+            Math.floor(Math.random() * photos.length)
+        ];
+
+        heart.appendChild(img);
+
+    } else {
+
+        heart.textContent = "💗";
+
+    }
+
+    heart.style.left =
+        Math.random() * 80 + "%";
+
+    heart.style.animationDuration =
+        (2.5 + Math.random() * 2) + "s";
+
+    heart.addEventListener("pointerdown", () => {
+
+        if (!gameRunning) return;
+
+        score++;
+
+        document.getElementById("score").textContent = score;
+
+        heart.remove();
+
+        if (score >= 15) {
+
+            winGame();
+
+        }
+
+    });
+
+    document.getElementById("gameArea")
+    .appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+
+}
+
+
+// STOP GAME
+
+function stopGame() {
+
+    gameRunning = false;
+
+    clearInterval(timerInterval);
+    clearInterval(spawnInterval);
+
+    document.getElementById("gameArea").innerHTML = "";
+
+}
+
+
+// WIN
+
+function winGame() {
+
+    stopGame();
+
+    showPage("success");
+
+}
+
+
+// TIME UP
+
+function endGame() {
+
+    stopGame();
+
+    alert("Almost there, birthday boy! Try again ❤️");
+
+    startGame();
+
+}
+
+
+// ENVELOPE
+
+function showEnvelope() {
+
+    showPage("envelopePage");
+
+}
+
+
+// OPEN LETTER
+
 let opened = false;
-
-
-// OPEN ENVELOPE
 
 function openLetter() {
 
@@ -337,21 +488,21 @@ function openLetter() {
     document.getElementById("envelope")
     .classList.add("open");
 
-    setTimeout(function() {
+    setTimeout(() => {
 
         document.getElementById("letter")
         .classList.add("show");
 
-        startLoveConfetti();
+        startPhotoConfetti();
 
-    }, 500);
+    }, 600);
 
 }
 
 
-// LOVE PHOTO CONFETTI
+// PHOTO CONFETTI
 
-function startLoveConfetti() {
+function startPhotoConfetti() {
 
     for (let i = 0; i < 35; i++) {
 
@@ -369,22 +520,12 @@ function startLoveConfetti() {
 
             heart.appendChild(img);
 
-            heart.style.left =
-                Math.random() * 90 + "vw";
-
-            heart.style.top =
-                (60 + Math.random() * 35) + "vh";
-
-            heart.style.animationDuration =
-                (2.5 + Math.random() * 2) + "s";
+            heart.style.left = Math.random() * 90 + "vw";
+            heart.style.top = (60 + Math.random() * 35) + "vh";
 
             document.body.appendChild(heart);
 
-            setTimeout(() => {
-
-                heart.remove();
-
-            }, 5000);
+            setTimeout(() => heart.remove(), 4000);
 
         }, i * 120);
 
@@ -392,8 +533,5 @@ function startLoveConfetti() {
 
 }
 
-</script>
-
-</body>
-
+</script></body>
 </html>
