@@ -284,6 +284,21 @@ Sincerely,<br>
 
 function openLetter() {
 
+    const photos = [
+    "images/photo1.jpg",
+    "images/photo2.jpg",
+    "images/photo3.jpg",
+    "images/photo4.jpg",
+    "images/photo5.jpg"
+];
+
+let opened = false;
+
+function openLetter() {
+
+    if (opened) return;
+    opened = true;
+
     document.getElementById("envelope")
     .classList.add("open");
 
@@ -292,7 +307,47 @@ function openLetter() {
         document.getElementById("letter")
         .classList.add("show");
 
+        startLoveConfetti();
+
     }, 500);
+
+}
+
+function startLoveConfetti() {
+
+    for (let i = 0; i < 35; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "photo-heart";
+
+            const img = document.createElement("img");
+
+            img.src = photos[
+                Math.floor(Math.random() * photos.length)
+            ];
+
+            heart.appendChild(img);
+
+            heart.style.left = Math.random() * 90 + "vw";
+            heart.style.top = (60 + Math.random() * 35) + "vh";
+
+            heart.style.animationDuration =
+                (2.5 + Math.random() * 2) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+
+        }, i * 120);
+
+    }
+
+
 
 }
 
