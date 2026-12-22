@@ -1,7 +1,12 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Catch My Love ❤️</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Catch My Love ❤️</title>
+
+<style>
 * {
     box-sizing: border-box;
 }
@@ -58,6 +63,19 @@ button:active {
     transform: scale(.95);
 }
 
+/* COUNTDOWN */
+
+#countdown {
+    font-size: 28px;
+    color: #a6535c;
+    margin: 20px 0;
+    letter-spacing: 2px;
+}
+
+.lock-icon {
+    font-size: 55px;
+}
+
 /* GAME */
 
 #gameArea {
@@ -67,10 +85,12 @@ button:active {
     min-height: 350px;
     position: relative;
     overflow: hidden;
+
     background-image: url("images/photo6.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
     border-radius: 20px;
     border: 2px solid #42a7f5;
     margin-top: 15px;
@@ -247,72 +267,235 @@ button:active {
     }
 }
 
-</style></head><body><!-- PAGE 1 --><section class="page active" id="intro">
-<h1>26-12-2026</h1>
-<p>
-<h1>HEYYY IT'S YOUR BIRTHDAY</h1><p>
-I made a little something for you.<br>
-But first, you have to complete a challenge!
-</p><h1>💗</h1><p>Are you ready, sayang?</p><button onclick="startGame()">LET'S PLAY ♡</button>
+</style>
+</head>
 
-</section><!-- PAGE 2 --><section class="page" id="gamePage"><h2>Catch My Love! 💗</h2><p>Catch 15 hearts to unlock your surprise.</p><div class="stats">
-    <span>Score: <b id="score">0</b>/15</span>
-    <span>Time: <b id="timer">30</b>s</span>
-</div><div id="gameArea"></div><p>Tap the falling hearts! ♡</p></section><!-- PAGE 3 --><section class="page" id="success"><h1>YAYYYYY! 🥹</h1><h1>💗💗💗</h1><p>
-You caught all my love!<br>
-Well done, Bbyyy.
-</p><p>Your surprise is waiting for you...</p><button onclick="showEnvelope()">UNLOCK YOUR LETTER 💌</button>
+<body>
 
-</section><!-- PAGE 4 --><section class="page" id="envelopePage"><h2>A little letter for you ♡</h2><p>Tap the envelope, sayang.</p><div class="envelope" id="envelope"
-onclick="openLetter()"></div><p>Made with lots of love.</p></section><!-- BIRTHDAY LETTER --><div class="letter" id="letter"><h3>To My Favourite Person ♡</h3><p>
-Happy birthday, my babyyyyyy.
-My sweetest partner, my loved one,
-my favourite person, my future husband
-and the future father of my Gibran.
-My everything.
-</p><p>Happy birthday, sayang.</p><p>
-Thank you for existing in my life.
-Thank you for always being there for me,
-even when you already have so much on your plate.
-Thank youuu for surviving 2026,
-even though this year hasn't been easy on you.
-</p><p>
-Congratulations on completing your
-10-month internship journey and finally
-finishing your degree with a Dean's List achievement.
-Alhamdulillah. I'm so proud of you.
-</p><p>
-I pray that you will always be protected by Him,
-surrounded by love, and blessed with endless rezeki.
-I pray that 2027 will be kinder to you.
-</p><p>
-I'm sorry for not always being a good partner
-and for constantly bebel-ing at you.
-But one thing for sure, I have always wanted
-nothing but the best for you.
-</p><p>
-I believe that sooner or later,
-if something is truly meant for you,
-it will find its way to you.
-And I will always believe in you, sayang.
-</p><p>
-Saya sayang awak.
-In every version of you.
-In every phase, through every high and low.
-</p><p>
-Thank you, yang, sebab ada.
-Sebab masih ada.
-And I pray that you will stay with me,
-not just today or tomorrow,
-but for as long as life allows us to.
-</p><p>
-You deserve every good thing this world has to offer.
-</p><h3>I love you, always. ♡</h3><p class="signature">
-Sincerely,<br>
-mili comel ❤️
-</p></div><script>
+<!-- COUNTDOWN PAGE -->
 
-// ADD YOUR PHOTOS HERE
+<section class="page active" id="countdownPage">
+
+    <div class="lock-icon">🔒</div>
+
+    <h1>Something Special Awaits...</h1>
+
+    <p>
+        This little surprise is not ready yet.<br>
+        Come back when the clock strikes midnight.
+    </p>
+
+    <h2>26 December 2026</h2>
+
+    <div id="countdown">Loading...</div>
+
+    <p>Until your special day, birthday boy. ♡</p>
+
+</section>
+
+
+<!-- PAGE 1 -->
+
+<section class="page" id="intro">
+
+    <h1>26-12-2026</h1>
+
+    <h1>HEYYY IT'S YOUR BIRTHDAY</h1>
+
+    <p>
+        I made a little something for you.<br>
+        But first, you have to complete a challenge!
+    </p>
+
+    <h1>💗</h1>
+
+    <p>Are you ready, sayang?</p>
+
+    <button onclick="startGame()">LET'S PLAY ♡</button>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="gamePage">
+
+    <h2>Catch My Love! 💗</h2>
+
+    <p>Catch 15 hearts to unlock your surprise.</p>
+
+    <div class="stats">
+        <span>Score: <b id="score">0</b>/15</span>
+        <span>Time: <b id="timer">30</b>s</span>
+    </div>
+
+    <div id="gameArea"></div>
+
+    <p>Tap the falling hearts! ♡</p>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="success">
+
+    <h1>YAYYYYY! 🥹</h1>
+
+    <h1>💗💗💗</h1>
+
+    <p>
+        You caught all my love!<br>
+        Well done, Bbyyy.
+    </p>
+
+    <p>Your surprise is waiting for you...</p>
+
+    <button onclick="showEnvelope()">UNLOCK YOUR LETTER 💌</button>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="envelopePage">
+
+    <h2>A little letter for you ♡</h2>
+
+    <p>Tap the envelope, sayang.</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+    <p>Made with lots of love.</p>
+
+</section>
+
+
+<!-- BIRTHDAY LETTER -->
+
+<div class="letter" id="letter">
+
+    <h3>To My Favourite Person ♡</h3>
+
+    <p>
+        Happy birthday, my babyyyyyy.
+        My sweetest partner, my loved one,
+        my favourite person, my future husband
+        and the future father of my Gibran.
+        My everything.
+    </p>
+
+    <p>Happy birthday, sayang.</p>
+
+    <p>
+        Thank you for existing in my life.
+        Thank you for always being there for me,
+        even when you already have so much on your plate.
+        Thank youuu for surviving 2026,
+        even though this year hasn't been easy on you.
+    </p>
+
+    <p>
+        Congratulations on completing your
+        10-month internship journey and finally
+        finishing your degree with a Dean's List achievement.
+        Alhamdulillah. I'm so proud of you.
+    </p>
+
+    <p>
+        I pray that you will always be protected by Him,
+        surrounded by love, and blessed with endless rezeki.
+        I pray that 2027 will be kinder to you.
+    </p>
+
+    <p>
+        I'm sorry for not always being a good partner
+        and for constantly bebel-ing at you.
+        But one thing for sure, I have always wanted
+        nothing but the best for you.
+    </p>
+
+    <p>
+        I believe that sooner or later,
+        if something is truly meant for you,
+        it will find its way to you.
+        And I will always believe in you, sayang.
+    </p>
+
+    <p>
+        Saya sayang awak.
+        In every version of you.
+        In every phase, through every high and low.
+    </p>
+
+    <p>
+        Thank you, yang, sebab ada.
+        Sebab masih ada.
+        And I pray that you will stay with me,
+        not just today or tomorrow,
+        but for as long as life allows us to.
+    </p>
+
+    <p>
+        You deserve every good thing this world has to offer.
+    </p>
+
+    <h3>I love you, always. ♡</h3>
+
+    <p class="signature">
+        Sincerely,<br>
+        mili comel ❤️
+    </p>
+
+</div>
+
+
+<script>
+
+// ===================================
+// COUNTDOWN SETTINGS
+// ===================================
+
+// TRUE = Test website immediately
+// FALSE = Wait until 26 December 2026, 12 AM
+
+const TEST_MODE = true;
+
+// Malaysia time: UTC+8
+const birthdayDate = new Date("2026-12-26T00:00:00+08:00");
+
+function checkBirthday() {
+
+    const now = Date.now();
+    const difference = birthdayDate.getTime() - now;
+
+    if (TEST_MODE || difference <= 0) {
+
+        clearInterval(countdownInterval);
+        showPage("intro");
+
+        return;
+
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("countdown").textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+}
+
+let countdownInterval = setInterval(checkBirthday, 1000);
+
+checkBirthday();
+
+
+// ===================================
+// PHOTOS
+// ===================================
 
 const photos = [
     "images/photo1.jpg",
@@ -322,24 +505,37 @@ const photos = [
     "images/photo5.jpg"
 ];
 
+
+// ===================================
+// GAME VARIABLES
+// ===================================
+
 let score = 0;
 let time = 30;
 let gameRunning = false;
+
 let timerInterval;
 let spawnInterval;
+
+
+// ===================================
+// PAGE NAVIGATION
+// ===================================
 
 function showPage(id) {
 
     document.querySelectorAll(".page")
-    .forEach(page => page.classList.remove("active"));
+        .forEach(page => page.classList.remove("active"));
 
     document.getElementById(id)
-    .classList.add("active");
+        .classList.add("active");
 
 }
 
 
+// ===================================
 // START GAME
+// ===================================
 
 function startGame() {
 
@@ -364,9 +560,7 @@ function startGame() {
         document.getElementById("timer").textContent = time;
 
         if (time <= 0) {
-
             endGame();
-
         }
 
     }, 1000);
@@ -374,7 +568,9 @@ function startGame() {
 }
 
 
-// CREATE FALLING HEARTS
+// ===================================
+// CREATE HEARTS
+// ===================================
 
 function createHeart() {
 
@@ -390,9 +586,7 @@ function createHeart() {
 
         const img = document.createElement("img");
 
-        img.src = photos[
-            Math.floor(Math.random() * photos.length)
-        ];
+        img.src = photos[Math.floor(Math.random() * photos.length)];
 
         heart.appendChild(img);
 
@@ -402,8 +596,7 @@ function createHeart() {
 
     }
 
-    heart.style.left =
-        Math.random() * 80 + "%";
+    heart.style.left = Math.random() * 80 + "%";
 
     heart.style.animationDuration =
         (2.5 + Math.random() * 2) + "s";
@@ -419,22 +612,21 @@ function createHeart() {
         heart.remove();
 
         if (score >= 15) {
-
             winGame();
-
         }
 
     });
 
-    document.getElementById("gameArea")
-    .appendChild(heart);
+    document.getElementById("gameArea").appendChild(heart);
 
     setTimeout(() => heart.remove(), 5000);
 
 }
 
 
+// ===================================
 // STOP GAME
+// ===================================
 
 function stopGame() {
 
@@ -448,7 +640,9 @@ function stopGame() {
 }
 
 
-// WIN
+// ===================================
+// WIN GAME
+// ===================================
 
 function winGame() {
 
@@ -459,7 +653,9 @@ function winGame() {
 }
 
 
+// ===================================
 // TIME UP
+// ===================================
 
 function endGame() {
 
@@ -472,7 +668,9 @@ function endGame() {
 }
 
 
+// ===================================
 // ENVELOPE
+// ===================================
 
 function showEnvelope() {
 
@@ -481,7 +679,9 @@ function showEnvelope() {
 }
 
 
+// ===================================
 // OPEN LETTER
+// ===================================
 
 let opened = false;
 
@@ -492,12 +692,12 @@ function openLetter() {
     opened = true;
 
     document.getElementById("envelope")
-    .classList.add("open");
+        .classList.add("open");
 
     setTimeout(() => {
 
         document.getElementById("letter")
-        .classList.add("show");
+            .classList.add("show");
 
         startPhotoConfetti();
 
@@ -506,7 +706,9 @@ function openLetter() {
 }
 
 
+// ===================================
 // PHOTO CONFETTI
+// ===================================
 
 function startPhotoConfetti() {
 
@@ -520,9 +722,7 @@ function startPhotoConfetti() {
 
             const img = document.createElement("img");
 
-            img.src = photos[
-                Math.floor(Math.random() * photos.length)
-            ];
+            img.src = photos[Math.floor(Math.random() * photos.length)];
 
             heart.appendChild(img);
 
@@ -539,5 +739,7 @@ function startPhotoConfetti() {
 
 }
 
-</script></body>
+</script>
+
+</body>
 </html>
