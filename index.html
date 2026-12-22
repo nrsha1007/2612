@@ -1,12 +1,17 @@
-<!DOCTYPE html>
+
+    
+    <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Happy Birthday, Sayang Mili ❤️</title>
+<title>Happy Birthday, My Love ❤️</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -39,6 +44,8 @@ h2 {
     font-size: 13px;
     margin-bottom: 35px;
 }
+
+/* ENVELOPE */
 
 .envelope {
     position: relative;
@@ -84,6 +91,8 @@ h2 {
     transform: rotateX(180deg);
     z-index: 0;
 }
+
+/* LETTER */
 
 .letter {
     position: fixed;
@@ -134,7 +143,8 @@ h2 {
     color: #a77b80;
     font-size: 12px;
 }
-    /* LOVE PHOTO CONFETTI */
+
+/* LOVE PHOTO CONFETTI */
 
 .photo-heart {
     position: fixed;
@@ -142,7 +152,6 @@ h2 {
     height: 85px;
     z-index: 10;
     pointer-events: none;
-    animation: loveFloat 3.5s ease-out forwards;
 
     clip-path: polygon(
         50% 95%,
@@ -156,6 +165,8 @@ h2 {
         95% 25%,
         95% 45%
     );
+
+    animation: loveFloat 3.5s ease-out forwards;
 }
 
 .photo-heart img {
@@ -165,26 +176,34 @@ h2 {
 }
 
 @keyframes loveFloat {
+
     0% {
-        transform: translateY(100px) rotate(0deg) scale(0.3);
+        transform: translateY(100px)
+        rotate(0deg) scale(0.3);
         opacity: 0;
     }
 
     20% {
         opacity: 1;
-        transform: translateY(0) rotate(20deg) scale(1);
+        transform: translateY(0)
+        rotate(20deg) scale(1);
     }
 
     100% {
-        transform: translateY(-650px) rotate(360deg) scale(0.7);
+        transform: translateY(-650px)
+        rotate(360deg) scale(0.7);
         opacity: 0;
     }
+
 }
 
 </style>
+
 </head>
 
 <body>
+
+<!-- MAIN PAGE -->
 
 <div class="container">
 
@@ -194,13 +213,19 @@ h2 {
 A little something made just for you.
 </p>
 
-<div class="envelope" id="envelope"
+<div class="envelope"
+id="envelope"
 onclick="openLetter()">
 </div>
 
-<p class="hint">Tap the envelope to open ♡</p>
+<p class="hint">
+Tap the envelope to open ♡
+</p>
 
 </div>
+
+
+<!-- BIRTHDAY LETTER -->
 
 <div class="letter" id="letter">
 
@@ -271,31 +296,41 @@ but for as long as life allows us to.
 You deserve every good thing this world has to offer.
 </p>
 
-<h3> I love you, always. ♡ </h3>
+<h3>I love you, always. ♡</h3>
 
 <p class="signature">
 Sincerely,<br>
-  mili comel ❤️
+mili comel ❤️
 </p>
 
 </div>
-    <script>
 
-function openLetter() {
 
-    const photos = [
+<!-- JAVASCRIPT -->
+
+<script>
+
+// YOUR PHOTOS
+
+const photos = [
+
     "images/photo1.jpg",
     "images/photo2.jpg",
     "images/photo3.jpg",
     "images/photo4.jpg",
     "images/photo5.jpg"
+
 ];
 
 let opened = false;
 
+
+// OPEN ENVELOPE
+
 function openLetter() {
 
     if (opened) return;
+
     opened = true;
 
     document.getElementById("envelope")
@@ -311,6 +346,9 @@ function openLetter() {
     }, 500);
 
 }
+
+
+// LOVE PHOTO CONFETTI
 
 function startLoveConfetti() {
 
@@ -330,8 +368,11 @@ function startLoveConfetti() {
 
             heart.appendChild(img);
 
-            heart.style.left = Math.random() * 90 + "vw";
-            heart.style.top = (60 + Math.random() * 35) + "vh";
+            heart.style.left =
+                Math.random() * 90 + "vw";
+
+            heart.style.top =
+                (60 + Math.random() * 35) + "vh";
 
             heart.style.animationDuration =
                 (2.5 + Math.random() * 2) + "s";
@@ -339,19 +380,19 @@ function startLoveConfetti() {
             document.body.appendChild(heart);
 
             setTimeout(() => {
+
                 heart.remove();
+
             }, 5000);
 
         }, i * 120);
 
     }
 
-
-
 }
 
-    </script>
-
+</script>
 
 </body>
+
 </html>
