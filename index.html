@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday, My Love ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f7e9e5;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+h2 {
+    color: #875b60;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #a77b80;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #d9bda9;
+    margin: auto;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.5s;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 110px solid #c9a994;
+    transform-origin: top;
+    transition: 0.5s;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 65px;
+    left: 125px;
+    background: #a6535c;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    opacity: 0;
+    visibility: hidden;
+    width: 88%;
+    max-width: 380px;
+    max-height: 75vh;
+    overflow-y: auto;
+    background: #fffdf8;
+    padding: 30px 23px;
+    border-radius: 5px;
+    box-shadow: 0 10px 35px #987c7c44;
+    text-align: left;
+    transition: 0.8s ease;
+    z-index: 5;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter h3 {
+    text-align: center;
+    color: #a6535c;
+    font-size: 23px;
+}
+
+.letter p {
+    color: #665454;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.signature {
+    text-align: right;
+    color: #a6535c !important;
+    font-style: italic;
+}
+
+.hint {
+    margin-top: 30px;
+    color: #a77b80;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Happy Birthday, My Love ♡</h2>
+
+<p class="subtitle">
+A little something made just for you.
+</p>
+
+<div class="envelope" id="envelope"
+onclick="openLetter()">
+</div>
+
+<p class="hint">Tap the envelope to open ♡</p>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h3>To My Favourite Person ♡</h3>
+
+<p>
+Happy birthday, my babyyyyyy.
+My sweetest partner, my loved one,
+my favourite person, my future husband
+and the future father of my Gibran.
+My everything.
+</p>
+
+<p>
+Happy birthday, sayang.
+</p>
+
+<p>
+Thank you for existing in my life.
+Thank you for always being there for me,
+even when you already have so much on your plate.
+Thank youuu for surviving 2026,
+even though this year hasn't been easy on you.
+</p>
+
+<p>
+Congratulations on completing your
+10-month internship journey and finally
+finishing your degree with a Dean's List achievement.
+Alhamdulillah. I'm so proud of you.
+</p>
+
+<p>
+I pray that you will always be protected by Him,
+surrounded by love, and blessed with endless rezeki.
+I pray that 2027 will be kinder to you.
+</p>
+
+<p>
+I'm sorry for not always being a good partner
+and for constantly bebel-ing at you.
+But one thing for sure, I have always wanted
+nothing but the best for you.
+</p>
+
+<p>
+I believe that sooner or later,
+if something is truly meant for you,
+it will find its way to you.
+And I will always believe in you, sayang.
+</p>
+
+<p>
+Saya sayang awak.
+In every version of you.
+In every phase, through every high and low.
+</p>
+
+<p>
+Thank you, yang, sebab ada.
+Sebab masih ada.
+And I pray that you will stay with me,
+not just today or tomorrow,
+but for as long as life allows us to.
+</p>
+
+<p>
+You deserve every good thing this world has to offer.
+</p>
+
+<h3> I love you, always. ♡ </h3>
+
+<p class="signature">
+Forever yours,<br>
+Your favourite girl ❤️
+</p>
+
+</div>
+
+<script>
+
+function openLetter() {
+
+    document.getElementById("envelope")
+    .classList.add("open");
+
+    setTimeout(function() {
+
+        document.getElementById("letter")
+        .classList.add("show");
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
