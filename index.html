@@ -7,6 +7,7 @@
 <title>Catch My Love ❤️</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -63,20 +64,72 @@ button:active {
     transform: scale(.95);
 }
 
-/* COUNTDOWN */
 
-#countdown {
-    font-size: 28px;
+/* =================================
+   COUNTDOWN
+================================= */
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: #fffaf7;
+    border: 1px solid #e8c9c5;
+    border-radius: 12px;
+    width: 75px;
+    padding: 14px 5px;
+    box-shadow: 0 5px 12px #875b601c;
+}
+
+.time-number {
+    font-size: 30px;
+    font-weight: bold;
     color: #a6535c;
-    margin: 20px 0;
+    display: block;
+    perspective: 200px;
+}
+
+.time-label {
+    font-size: 10px;
     letter-spacing: 2px;
+    color: #a47b7d;
+    margin-top: 5px;
+    display: block;
+}
+
+.time-number.flip {
+    animation: flipNumber .4s ease;
+}
+
+@keyframes flipNumber {
+    0% {
+        transform: rotateX(0);
+    }
+
+    50% {
+        transform: rotateX(90deg);
+        opacity: .3;
+    }
+
+    100% {
+        transform: rotateX(0);
+        opacity: 1;
+    }
 }
 
 .lock-icon {
     font-size: 55px;
 }
 
-/* GAME */
+
+/* =================================
+   GAME
+================================= */
 
 #gameArea {
     width: 100%;
@@ -110,6 +163,7 @@ button:active {
     width: 65px;
     height: 65px;
     object-fit: cover;
+
     clip-path: polygon(
         50% 95%, 5% 45%, 5% 25%,
         15% 10%, 30% 5%, 50% 25%,
@@ -131,7 +185,10 @@ button:active {
     font-size: 16px;
 }
 
-/* ENVELOPE */
+
+/* =================================
+   ENVELOPE
+================================= */
 
 .envelope {
     width: 280px;
@@ -148,9 +205,11 @@ button:active {
     position: absolute;
     top: 0;
     left: 0;
+
     border-left: 140px solid transparent;
     border-right: 140px solid transparent;
     border-top: 110px solid #c9a994;
+
     transform-origin: top;
     transition: .6s;
     z-index: 3;
@@ -161,14 +220,18 @@ button:active {
     position: absolute;
     top: 65px;
     left: 125px;
+
     background: #a6535c;
     color: white;
+
     width: 30px;
     height: 30px;
     border-radius: 50%;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     z-index: 4;
 }
 
@@ -177,22 +240,32 @@ button:active {
     z-index: 0;
 }
 
-/* LETTER */
+
+/* =================================
+   LETTER
+================================= */
 
 .letter {
     display: none;
+
     position: fixed;
     top: 50%;
     left: 50%;
+
     transform: translate(-50%, -50%);
+
     width: 90%;
     max-width: 380px;
     max-height: 80vh;
+
     overflow-y: auto;
+
     background: #fffdf8;
     padding: 25px;
+
     border-radius: 8px;
     box-shadow: 0 10px 40px #987c7c55;
+
     text-align: left;
     z-index: 20;
 }
@@ -207,6 +280,7 @@ button:active {
         opacity: 0;
         transform: translate(-50%, -40%);
     }
+
     to {
         opacity: 1;
         transform: translate(-50%, -50%);
@@ -230,19 +304,26 @@ button:active {
     font-style: italic;
 }
 
-/* PHOTO CONFETTI */
+
+/* =================================
+   PHOTO CONFETTI
+================================= */
 
 .photo-heart {
     position: fixed;
+
     width: 75px;
     height: 75px;
+
     pointer-events: none;
     z-index: 30;
+
     clip-path: polygon(
         50% 95%, 5% 45%, 5% 25%,
         15% 10%, 30% 5%, 50% 25%,
         70% 5%, 85% 10%, 95% 25%, 95% 45%
     );
+
     animation: floatUp 3.5s ease-out forwards;
 }
 
@@ -257,10 +338,12 @@ button:active {
         transform: translateY(0) rotate(0) scale(.3);
         opacity: 0;
     }
+
     20% {
         opacity: 1;
         transform: translateY(-100px) rotate(20deg) scale(1);
     }
+
     100% {
         transform: translateY(-650px) rotate(360deg) scale(.7);
         opacity: 0;
@@ -272,7 +355,10 @@ button:active {
 
 <body>
 
-<!-- COUNTDOWN PAGE -->
+
+<!-- =================================
+     COUNTDOWN PAGE
+================================= -->
 
 <section class="page active" id="countdownPage">
 
@@ -287,14 +373,41 @@ button:active {
 
     <h2>26 December 2026</h2>
 
-    <div id="countdown">Loading...</div>
+    <div class="countdown-container">
 
-    <p>Until your special day, birthday boy. ♡</p>
+        <div class="time-box">
+            <span class="time-number" id="days">00</span>
+            <span class="time-label">DAYS</span>
+        </div>
+
+        <div class="time-box">
+            <span class="time-number" id="hours">00</span>
+            <span class="time-label">HOURS</span>
+        </div>
+
+        <div class="time-box">
+            <span class="time-number" id="minutes">00</span>
+            <span class="time-label">MINS</span>
+        </div>
+
+        <div class="time-box">
+            <span class="time-number" id="seconds">00</span>
+            <span class="time-label">SECS</span>
+        </div>
+
+    </div>
+
+    <p>
+        Every second brings you closer<br>
+        to your little surprise. ♡
+    </p>
 
 </section>
 
 
-<!-- PAGE 1 -->
+<!-- =================================
+     PAGE 1: INTRO
+================================= -->
 
 <section class="page" id="intro">
 
@@ -316,7 +429,9 @@ button:active {
 </section>
 
 
-<!-- PAGE 2 -->
+<!-- =================================
+     PAGE 2: GAME
+================================= -->
 
 <section class="page" id="gamePage">
 
@@ -325,8 +440,15 @@ button:active {
     <p>Catch 15 hearts to unlock your surprise.</p>
 
     <div class="stats">
-        <span>Score: <b id="score">0</b>/15</span>
-        <span>Time: <b id="timer">30</b>s</span>
+
+        <span>
+            Score: <b id="score">0</b>/15
+        </span>
+
+        <span>
+            Time: <b id="timer">30</b>s
+        </span>
+
     </div>
 
     <div id="gameArea"></div>
@@ -336,7 +458,9 @@ button:active {
 </section>
 
 
-<!-- PAGE 3 -->
+<!-- =================================
+     PAGE 3: SUCCESS
+================================= -->
 
 <section class="page" id="success">
 
@@ -351,12 +475,16 @@ button:active {
 
     <p>Your surprise is waiting for you...</p>
 
-    <button onclick="showEnvelope()">UNLOCK YOUR LETTER 💌</button>
+    <button onclick="showEnvelope()">
+        UNLOCK YOUR LETTER 💌
+    </button>
 
 </section>
 
 
-<!-- PAGE 4 -->
+<!-- =================================
+     PAGE 4: ENVELOPE
+================================= -->
 
 <section class="page" id="envelopePage">
 
@@ -364,14 +492,20 @@ button:active {
 
     <p>Tap the envelope, sayang.</p>
 
-    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+    <div
+        class="envelope"
+        id="envelope"
+        onclick="openLetter()">
+    </div>
 
     <p>Made with lots of love.</p>
 
 </section>
 
 
-<!-- BIRTHDAY LETTER -->
+<!-- =================================
+     BIRTHDAY LETTER
+================================= -->
 
 <div class="letter" id="letter">
 
@@ -452,43 +586,87 @@ button:active {
 
 <script>
 
+
 // ===================================
 // COUNTDOWN SETTINGS
 // ===================================
 
-// TRUE = Test website immediately
-// FALSE = Wait until 26 December 2026, 12 AM
+// TRUE = Skip countdown (for testing game)
+// FALSE = Real birthday countdown
 
-const TEST_MODE = false;
+const TEST_MODE = true;
 
-// Malaysia time: UTC+8
-const birthdayDate = new Date("2026-12-26T00:00:00+08:00");
+// Birthday: 26 December 2026, 12 AM Malaysia time
+
+const birthdayDate = new Date(
+    "2026-12-26T00:00:00+08:00"
+);
+
 
 function checkBirthday() {
 
     const now = Date.now();
-    const difference = birthdayDate.getTime() - now;
+
+    const difference =
+        birthdayDate.getTime() - now;
 
     if (TEST_MODE || difference <= 0) {
 
         clearInterval(countdownInterval);
+
         showPage("intro");
 
         return;
+    }
+
+    const values = {
+
+        days: Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        ),
+
+        hours: Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        ),
+
+        minutes: Math.floor(
+            (difference / (1000 * 60)) % 60
+        ),
+
+        seconds: Math.floor(
+            (difference / 1000) % 60
+        )
+
+    };
+
+
+    for (const id in values) {
+
+        const element =
+            document.getElementById(id);
+
+        const newValue =
+            String(values[id]).padStart(2, "0");
+
+        if (element.textContent !== newValue) {
+
+            element.textContent = newValue;
+
+            element.classList.remove("flip");
+
+            void element.offsetWidth;
+
+            element.classList.add("flip");
+
+        }
 
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
-
-    document.getElementById("countdown").textContent =
-        `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
 }
 
-let countdownInterval = setInterval(checkBirthday, 1000);
+
+let countdownInterval =
+    setInterval(checkBirthday, 1000);
 
 checkBirthday();
 
@@ -498,11 +676,13 @@ checkBirthday();
 // ===================================
 
 const photos = [
+
     "images/photo1.jpg",
     "images/photo2.jpg",
     "images/photo3.jpg",
     "images/photo4.jpg",
     "images/photo5.jpg"
+
 ];
 
 
@@ -511,10 +691,13 @@ const photos = [
 // ===================================
 
 let score = 0;
+
 let time = 30;
+
 let gameRunning = false;
 
 let timerInterval;
+
 let spawnInterval;
 
 
@@ -525,7 +708,9 @@ let spawnInterval;
 function showPage(id) {
 
     document.querySelectorAll(".page")
-        .forEach(page => page.classList.remove("active"));
+        .forEach(page =>
+            page.classList.remove("active")
+        );
 
     document.getElementById(id)
         .classList.add("active");
@@ -540,27 +725,39 @@ function showPage(id) {
 function startGame() {
 
     score = 0;
+
     time = 30;
+
     gameRunning = true;
 
-    document.getElementById("score").textContent = score;
-    document.getElementById("timer").textContent = time;
+    document.getElementById("score")
+        .textContent = score;
+
+    document.getElementById("timer")
+        .textContent = time;
 
     showPage("gamePage");
 
-    const area = document.getElementById("gameArea");
+    const area =
+        document.getElementById("gameArea");
+
     area.innerHTML = "";
 
-    spawnInterval = setInterval(createHeart, 650);
+    spawnInterval =
+        setInterval(createHeart, 650);
+
 
     timerInterval = setInterval(() => {
 
         time--;
 
-        document.getElementById("timer").textContent = time;
+        document.getElementById("timer")
+            .textContent = time;
 
         if (time <= 0) {
+
             endGame();
+
         }
 
     }, 1000);
@@ -569,24 +766,32 @@ function startGame() {
 
 
 // ===================================
-// CREATE HEARTS
+// CREATE FALLING HEARTS
 // ===================================
 
 function createHeart() {
 
     if (!gameRunning) return;
 
-    const heart = document.createElement("div");
+    const heart =
+        document.createElement("div");
 
     heart.className = "gameHeart";
 
     const usePhoto = Math.random() > 0.5;
 
+
     if (usePhoto) {
 
-        const img = document.createElement("img");
+        const img =
+            document.createElement("img");
 
-        img.src = photos[Math.floor(Math.random() * photos.length)];
+        img.src =
+            photos[
+                Math.floor(
+                    Math.random() * photos.length
+                )
+            ];
 
         heart.appendChild(img);
 
@@ -596,10 +801,13 @@ function createHeart() {
 
     }
 
-    heart.style.left = Math.random() * 80 + "%";
+
+    heart.style.left =
+        Math.random() * 80 + "%";
 
     heart.style.animationDuration =
         (2.5 + Math.random() * 2) + "s";
+
 
     heart.addEventListener("pointerdown", () => {
 
@@ -607,17 +815,23 @@ function createHeart() {
 
         score++;
 
-        document.getElementById("score").textContent = score;
+        document.getElementById("score")
+            .textContent = score;
 
         heart.remove();
 
         if (score >= 15) {
+
             winGame();
+
         }
 
     });
 
-    document.getElementById("gameArea").appendChild(heart);
+
+    document.getElementById("gameArea")
+        .appendChild(heart);
+
 
     setTimeout(() => heart.remove(), 5000);
 
@@ -633,9 +847,11 @@ function stopGame() {
     gameRunning = false;
 
     clearInterval(timerInterval);
+
     clearInterval(spawnInterval);
 
-    document.getElementById("gameArea").innerHTML = "";
+    document.getElementById("gameArea")
+        .innerHTML = "";
 
 }
 
@@ -661,7 +877,9 @@ function endGame() {
 
     stopGame();
 
-    alert("Almost there, birthday boy! Try again ❤️");
+    alert(
+        "Almost there, birthday boy! Try again ❤️"
+    );
 
     startGame();
 
@@ -694,6 +912,7 @@ function openLetter() {
     document.getElementById("envelope")
         .classList.add("open");
 
+
     setTimeout(() => {
 
         document.getElementById("letter")
@@ -716,22 +935,36 @@ function startPhotoConfetti() {
 
         setTimeout(() => {
 
-            const heart = document.createElement("div");
+            const heart =
+                document.createElement("div");
 
             heart.className = "photo-heart";
 
-            const img = document.createElement("img");
+            const img =
+                document.createElement("img");
 
-            img.src = photos[Math.floor(Math.random() * photos.length)];
+            img.src =
+                photos[
+                    Math.floor(
+                        Math.random() * photos.length
+                    )
+                ];
 
             heart.appendChild(img);
 
-            heart.style.left = Math.random() * 90 + "vw";
-            heart.style.top = (60 + Math.random() * 35) + "vh";
+            heart.style.left =
+                Math.random() * 90 + "vw";
+
+            heart.style.top =
+                (60 + Math.random() * 35) + "vh";
+
 
             document.body.appendChild(heart);
 
-            setTimeout(() => heart.remove(), 4000);
+            setTimeout(
+                () => heart.remove(),
+                4000
+            );
 
         }, i * 120);
 
