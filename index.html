@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Happy Birthday, My Love ❤️</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Surprise !! 26/12</title><style>
+
 * {
     box-sizing: border-box;
 }
@@ -9,31 +10,44 @@
 body {
     margin: 0;
     font-family: Georgia, serif;
-    background: #fff0f3;
-    color: #754653;
+    background: #fff0f2;
+    color: #854b55;
     text-align: center;
+    overflow-x: hidden;
 }
 
 .page {
     display: none;
     min-height: 100vh;
-    padding: 35px 20px;
-    justify-content: center;
+    padding: 25px 18px;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
+    position: relative;
 }
 
 .page.active {
     display: flex;
 }
 
+.card {
+    background: rgba(255,255,255,0.94);
+    padding: 30px 22px;
+    border-radius: 22px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 25px #9b59621c;
+    position: relative;
+    z-index: 2;
+}
+
 h1 {
-    color: #c45b78;
-    font-size: 30px;
+    color: #b65d70;
+    font-size: 29px;
 }
 
 h2 {
-    color: #c45b78;
+    color: #b65d70;
 }
 
 p {
@@ -42,66 +56,138 @@ p {
 
 button {
     border: none;
-    padding: 13px 25px;
-    border-radius: 30px;
-    background: #d97894;
+    background: #d77e91;
     color: white;
-    font-size: 16px;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-size: 15px;
     cursor: pointer;
-    margin: 10px;
+    margin-top: 15px;
+    font-family: inherit;
 }
 
-button:hover {
-    background: #bd5876;
+button:active {
+    transform: scale(0.96);
 }
 
-input {
-    padding: 12px;
-    border: 2px solid #e8a4b6;
-    border-radius: 10px;
-    font-size: 16px;
+.small-text {
+    font-size: 13px;
+    color: #a77b81;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatingLove linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatingLove {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 /* COUNTDOWN */
 
-#countdownNumber {
-    font-size: 55px;
-    color: #c45b78;
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
 }
 
-/* INTRO */
-
-.intro-heart {
-    font-size: 65px;
-    animation: heartbeat 1s infinite;
+.time-box {
+    background: #fffaf7;
+    border: 1px solid #e8c9c5;
+    border-radius: 12px;
+    width: 72px;
+    padding: 14px 5px;
+    box-shadow: 0 5px 12px #875b601c;
 }
 
-@keyframes heartbeat {
-    50% {
-        transform: scale(1.2);
-    }
+.time-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a6535c;
+    display: block;
 }
 
-/* FIRST GAME */
+.time-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #a47b7d;
+    margin-top: 5px;
+    display: block;
+}
+
+.time-number.flip {
+    animation: flipNumber .3s ease;
+}
+
+@keyframes flipNumber {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); opacity: .3; }
+    100% { transform: rotateX(0); opacity: 1; }
+}
+
+/* GAME */
 
 #gameArea {
     position: relative;
     width: 100%;
-    max-width: 400px;
-    height: 350px;
-    border: 3px dashed #e8a4b6;
-    border-radius: 20px;
+    max-width: 450px;
+    height: 430px;
+    margin: 20px auto;
+    border: 3px solid #42a7f5;
+    border-radius: 18px;
     overflow: hidden;
-    background: #fff8fa;
+    background-image: url("images/photo6.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#gameArea::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.18);
+    pointer-events: none;
 }
 
 .heart {
     position: absolute;
-    width: 55px;
-    height: 55px;
-    object-fit: cover;
     cursor: pointer;
-    border-radius: 50%;
+    user-select: none;
+    z-index: 2;
+    animation: heartPop .3s ease;
+}
+
+@keyframes heartPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    font-weight: bold;
+    font-size: 16px;
 }
 
 /* ENVELOPE */
@@ -109,60 +195,93 @@ input {
 .envelope {
     font-size: 100px;
     cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 /* LETTER */
 
-.letter-box {
+.letter-card {
     max-width: 600px;
-    width: 100%;
-    background: white;
-    padding: 25px;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px #e8a4b6;
     text-align: left;
-    line-height: 1.8;
+    padding: 30px 23px;
+    line-height: 1.9;
+}
+
+.letter-card h2 {
+    text-align: center;
+}
+
+.letter-card p {
     white-space: pre-line;
+    font-size: 15px;
+    color: #80515a;
 }
 
-/* FINAL GAME */
-
-#finalGameArea {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    width: 100%;
-    max-width: 400px;
-    margin: 20px auto;
+.letter-sign {
+    text-align: right;
+    font-style: italic;
+    margin-top: 30px;
 }
 
-.final-option {
-    width: 100%;
-    height: 150px;
+/* PHOTO CONFETTI */
+
+.photo-confetti {
+    position: fixed;
+    width: 65px;
+    height: 65px;
     object-fit: cover;
-    border-radius: 15px;
     border: 3px solid white;
-    box-shadow: 0 3px 8px #e5a6b7;
-    cursor: pointer;
+    border-radius: 12px;
+    z-index: 999;
+    pointer-events: none;
+    animation: photoFall 10s linear forwards;
 }
 
-.final-option:active {
-    transform: scale(0.96);
+@keyframes photoFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
-#finalMessage {
-    font-size: 20px;
-    line-height: 1.6;
-    margin: 20px;
+/* ANNIVERSARY */
+
+.date-input {
+    padding: 13px;
+    border: 2px solid #e8c9c5;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-top: 15px;
+    background: #fffaf7;
+    color: #a6535c;
+    width: 100%;
+}
+
+#anniversaryResult {
+    margin-top: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+    font-size: 16px;
 }
 
 /* REWARD TICKET */
 
 .ticket-container {
     perspective: 1000px;
-    width: 280px;
-    height: 160px;
-    margin: 30px auto;
+    width: 100%;
+    max-width: 330px;
+    height: 190px;
+    margin: 30px auto 15px;
     cursor: pointer;
 }
 
@@ -171,7 +290,7 @@ input {
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.8s;
+    transition: transform 1s ease;
 }
 
 .ticket.flipped {
@@ -181,191 +300,432 @@ input {
 .ticket-front,
 .ticket-back {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     backface-visibility: hidden;
-    border-radius: 20px;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
+    padding: 20px;
     border: 3px dashed white;
+    box-shadow: 0 8px 20px #9b596240;
 }
 
 .ticket-front {
-    background: #d97894;
+    background: linear-gradient(135deg, #d77e91, #f2a8b6);
     color: white;
 }
 
 .ticket-back {
-    background: #f6c5d1;
-    color: #a34260;
+    background: linear-gradient(135deg, #f8dca3, #f3bd69);
+    color: #80501c;
     transform: rotateY(180deg);
 }
 
-.ticket-back h1 {
-    font-size: 45px;
+.ticket-front h2 {
+    color: white;
+    font-size: 24px;
+    margin: 10px;
+}
+
+.ticket-front p {
     margin: 5px;
 }
 
-.small-text {
-    font-size: 13px;
+.ticket-back h1 {
+    color: #89551b;
+    font-size: 42px;
+    margin: 5px;
 }
-</style></head><body><!-- COUNTDOWN --><section id="countdown" class="page">
-    <h1>Something Special Is Coming ❤️</h1>
-    <div id="countdownNumber">3</div>
-    <p>Wait for your special day, sayang.</p>
-</section><!-- INTRO --><section id="intro" class="page">
-    <div class="intro-heart">❤️</div><h1>HAPPY BIRTHDAY, MY LOVE!</h1>
 
-<p>
-    Today is all about you, my favourite person.
-    <br>
-    But before your surprise...
-    <br>
-    You have to complete a little challenge! 😏
-</p>
+.ticket-back h2 {
+    color: #89551b;
+    margin: 5px;
+}
 
-<button onclick="startGamePage()">LET'S GO ❤️</button>
+.ticket-back p {
+    font-size: 13px;
+    margin: 5px;
+}
 
-</section><!-- FIRST GAME --><section id="game" class="page">
-    <h1>Catch My Love ❤️</h1><p>Catch 15 hearts before the time runs out!</p>
+.ticket-decoration {
+    font-size: 30px;
+}
 
-<h2>
-    Score: <span id="score">0</span>/15
-</h2>
+.tap-hint {
+    font-size: 13px;
+    color: #a77b81;
+    animation: pulse 1.5s infinite;
+}
 
-<h2>
-    Time: <span id="timer">15</span>s
-</h2>
+@keyframes pulse {
+    50% { opacity: .4; }
+}
 
-<div id="gameArea"></div>
+#ticketMessage {
+    line-height: 1.8;
+    color: #a6535c;
+    margin-top: 20px;
+}
 
-<p id="gameMessage"></p>
+/* MOBILE */
 
-<button id="gameRetry" onclick="startGame()" style="display:none;">
-    TRY AGAIN
-</button>
+@media(max-width: 400px) {
 
-</section><!-- ENVELOPE --><section id="envelopePage" class="page">
-    <h1>YOU DID IT! ❤️</h1><p>Someone has a letter for you...</p>
+    h1 {
+        font-size: 25px;
+    }
 
-<div class="envelope" onclick="openLetter()">
-    💌
-</div>
+    .letter-card {
+        padding: 25px 18px;
+    }
 
-<p>Tap the envelope to open it.</p>
+    #gameArea {
+        height: 380px;
+    }
 
-</section><!-- BIRTHDAY LETTER --><section id="letter" class="page">
-    <h1>For My Favourite Person ❤️</h1><div class="letter-box">
+    .ticket-container {
+        height: 175px;
+    }
 
-Happy birthday, my babyyyyyy. My sweetest partner, my loved one, my favourite person, my future husband and the future father of my Gibran. My everything. ❤️
+}
 
-Happy birthday, sayang.
+/* NEW GAME - CHOOSE YOUR PARTNER WISELY */
 
-I hope this new chapter of your life brings you endless happiness, good health, success and everything your heart has been wishing for. I hope you always find reasons to smile, even on the days when life gets difficult.
+#partnerGameArea {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 22px auto;
+    width: 100%;
+    max-width: 400px;
+}
 
-I am so proud of you and everything you have achieved. I hope you never stop believing in yourself, because I will always believe in you.
+.partner-option {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px #9b596240;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
 
-Thank you for being part of my life. Thank you for all the memories, the laughter, the love and even the little moments that might seem ordinary but mean so much to me.
+.partner-option:active {
+    transform: scale(0.95);
+}
 
-No matter what happens, I hope we continue choosing each other, growing together and making more beautiful memories. I cannot wait for all the things waiting for us in the future.
+.partner-option.selected {
+    border: 4px solid #65a66b;
+}
 
-I love you, so, so much. ❤️
+#partnerGameMessage {
+    line-height: 1.8;
+    font-weight: bold;
+    font-size: 17px;
+    margin-top: 20px;
+}
 
-Sincerely,
-mili comel ❤️
+</style></head><body><!-- PAGE 1: COUNTDOWN --><div id="countdown" class="page active"><div class="card">
 
-</div>
+    <h1>Someone's Special Day Is Coming! ❤️</h1>
 
-<button onclick="goToAnniversary()">
-    NEXT ❤️
-</button>
+    <p>Counting down to your special day, my love.</p>
+    <p>26-12-2026 ⭐ 00:00 Am</p>
 
-</section><!-- ANNIVERSARY QUIZ --><section id="anniversary" class="page">
-    <h1>ONE LITTLE QUESTION ❤️</h1><p>
-    When is our anniversary?
-</p>
+    <div class="countdown-container">
 
-<input type="date" id="anniversaryAnswer">
-
-<br>
-
-<button onclick="checkAnniversary()">
-    SUBMIT ❤️
-</button>
-
-<h3 id="anniversaryResult"></h3>
-
-<button
-    id="finalGameButton"
-    onclick="startFinalGamePage()"
-    style="display:none;">
-    ONE LAST CHALLENGE 😏
-</button>
-
-</section><!-- FINAL GAME --><section id="finalGame" class="page">
-    <h1>CHOOSE YOUR PARTNER WISELY ❤️</h1><p>
-    Choose the 3 correct pictures.
-    <br>
-    Choose wisely, sayang! 😏
-</p>
-
-<h2>
-    Time: <span id="finalTimer">10</span>s
-</h2>
-
-<h3>
-    Correct: <span id="correctCount">0</span>/3
-</h3>
-
-<div id="finalGameArea"></div>
-
-<h2 id="finalMessage"></h2>
-
-<button
-    id="retryButton"
-    onclick="startFinalGame()"
-    style="display:none;">
-    TRY AGAIN ❤️
-</button>
-
-</section><!-- REWARD PAGE --><section id="rewardPage" class="page">
-    <h1>CONGRATULATIONS, BABY! ❤️</h1><p>
-    You completed all the challenges!
-    <br>
-    Here's a little something for you.
-</p>
-
-<div class="ticket-container" onclick="flipTicket()">
-    <div class="ticket" id="ticket">
-
-        <div class="ticket-front">
-            <h2>🎟️ SPECIAL TICKET</h2>
-            <p>Tap to claim your reward!</p>
-            <p class="small-text">VALID FOR FEBRUARY ❤️</p>
+        <div class="time-box">
+            <span class="time-number" id="days">00</span>
+            <span class="time-label">DAYS</span>
         </div>
 
-        <div class="ticket-back">
-            <p>YOUR REWARD IS...</p>
-            <h1>RM100</h1>
-            <p>CLAIM IN FEBRUARY ❤️</p>
+        <div class="time-box">
+            <span class="time-number" id="hours">00</span>
+            <span class="time-label">HOURS</span>
+        </div>
+
+        <div class="time-box">
+            <span class="time-number" id="minutes">00</span>
+            <span class="time-label">MINS</span>
+        </div>
+
+        <div class="time-box">
+            <span class="time-number" id="seconds">00</span>
+            <span class="time-label">SECS</span>
         </div>
 
     </div>
+
+    <p class="small-text">
+        A little surprise is waiting for you. 🤍
+    </p>
+
 </div>
 
-<p>Happy birthday once again, my love! ❤️</p>
+</div><!-- PAGE 2: INTRO --><div id="intro" class="page"><div class="card">
 
-</section><script>
+    <h1>Happy Birthday, My Bbyyyyyy! ❤️</h1>
+
+    <p>
+        Today is all about you.
+        So I've prepared something special.
+    </p>
+
+    <p>
+        But before you get your surprise...
+        you have to complete a little challenge! 🤭
+    </p>
+
+    <button onclick="showPage('game')">
+        Let's Go! 💗
+    </button>
+
+</div>
+
+</div><!-- PAGE 3: GAME --><div id="game" class="page"><div class="card">
+
+    <h1>Catch My Love! 💗</h1>
+
+    <p>
+        Catch 15 pictures in 15 seconds
+        to unlock your surprise!
+    </p>
+
+    <div class="game-info">
+
+        <span>❤️ <span id="score">0</span>/15</span>
+
+        <span>⏰ <span id="timer">15</span>s</span>
+
+    </div>
+
+    <div id="gameArea"></div>
+
+    <p id="gameMessage" class="small-text">
+        Awak kene cepat tauu!
+    </p>
+
+    <button id="startGameButton" onclick="startGame()">
+        Start Game 💕
+    </button>
+
+</div>
+
+</div><!-- PAGE 4: ENVELOPE --><div id="envelopePage" class="page"><div class="card">
+
+    <h1>YEAYYY! 🥹❤️</h1>
+
+    <p>
+        Congratulations, bbyyy!
+        You've unlocked something special.
+    </p>
+
+    <div class="envelope" onclick="openLetter()">
+        💌
+    </div>
+
+    <p>Tap the envelope to open your letter.</p>
+
+</div>
+
+</div><!-- PAGE 5: BIRTHDAY LETTER --><div id="letter" class="page"><div class="card letter-card">
+
+    <h2>To My Favourite Person ❤️</h2>
+
+    <p>Happy birthday, my babyyyyyy. My sweetest partner, my loved one, my favourite person, my future husband and the future father of my Gibran. My everything. ❤️
+
+Happy birthday, sayang.
+
+Thank you for existing in my life. Thank you for always being there for me, even when you already have so much on your plate. Thank youuu for surviving 2026, even though I know this year hasn't been easy on you and so many things have happened.
+
+But still, congratulations on completing your 10-month internship journey and finally finishing your degree with a Dean's List achievement. Alhamdulillah. I'm so, so proud of you, sayang. You deserve to be proud of yourself too.
+
+I pray that you will always be protected by Him, surrounded by love, and blessed with endless rezeki. I pray that 2027 will be kinder to you and treat you so much better.
+
+I'm sorry for not always being a good partner and for constantly bebel-ing at you. But one thing for sure, I have always wanted nothing but the best of the best for you. I pray that all your dreams come true. I believe that sooner or later, if something is truly meant for you, it will find its way to you. And I will always believe in you, sayang.
+
+I pray that 2027 brings you closer to everything you've been working and praying for. May everything finally fall into place for you.
+
+Saya sayang awak. In every version of you. In every phase, through every high and low. Thank you, yang, sebab ada. Sebab masih ada. And I pray that you will stay with me, not just today or tomorrow, but for as long as life allows us to.
+
+Again, happy birthday, sayang. You deserve every good thing this world has to offer.
+
+I love you so, so much. ❤️</p>
+
+    <div class="letter-sign">
+        Sincerely,<br>
+        mili comel ❤️
+    </div>
+
+    <div style="text-align:center;">
+
+        <button onclick="goToAnniversary()">
+            Continue 💗
+        </button>
+
+    </div>
+
+</div>
+
+</div><!-- PAGE 6: ANNIVERSARY QUIZ --><div id="anniversary" class="page"><div class="card">
+
+    <h1>Waitttt… 🥺</h1>
+
+    <h2>ada surprise lagi! Hehehe 🤭❤️</h2>
+
+    <p>
+        You thought that was all?
+        Not so fast, sayanggg.
+    </p>
+
+    <p>One last question...</p>
+
+    <h2>Haaa bila tarikh anniversary kita? 💗</h2>
+
+    <input
+        type="date"
+        id="anniversaryAnswer"
+        class="date-input"
+    >
+
+    <br>
+
+    <button onclick="checkAnniversary()">
+        Submit Answer 💌
+    </button>
+
+    <div id="anniversaryResult"></div>
+
+    <button
+        id="goToPartnerGameButton"
+        onclick="startPartnerGame()"
+        style="display:none;">
+        ONE LAST CHALLENGE 😏❤️
+    </button>
+
+</div>
+
+</div><!-- PAGE 7: CHOOSE YOUR PARTNER WISELY --><div id="partnerGame" class="page"><div class="card">
+
+    <h1>CHOOSE YOUR PARTNER WISELY ❤️</h1>
+
+    <p>
+        Choose the 3 correct pictures.
+        <br>
+        Choose wisely, sayang! 😏
+    </p>
+
+    <div class="game-info">
+
+        <span>❤️ <span id="partnerScore">0</span>/3</span>
+
+        <span>⏰ <span id="partnerTimer">10</span>s</span>
+
+    </div>
+
+    <div id="partnerGameArea"></div>
+
+    <div id="partnerGameMessage"></div>
+
+    <button
+        id="partnerRetryButton"
+        onclick="startPartnerGame()"
+        style="display:none;">
+        TRY AGAIN ❤️
+    </button>
+
+</div>
+
+</div><!-- PAGE 8: REWARD TICKET --><div id="rewardPage" class="page"><div class="card">
+
+    <h1>OMG! Nasib baik betul! ❤️</h1>
+
+    <p>
+       Kalau takkkk habis la kau
+    </p>
+
+    <p>
+        Btw... there's something for you.
+    </p>
+
+    <h2>Your Special Reward 🎁</h2>
+
+    <div class="ticket-container" onclick="flipTicket()">
+
+        <div class="ticket" id="rewardTicket">
+
+            <!-- FRONT OF TICKET -->
+
+            <div class="ticket-front">
+
+                <div class="ticket-decoration">
+                    🎟️ ❤️ 🎟️
+                </div>
+
+                <h2>LOVE REWARD</h2>
+
+                <p>A special gift for my BBY.</p>
+
+                <p>Tap to reveal your prize!</p>
+
+                <div class="ticket-decoration">
+                    💌
+                </div>
+
+            </div>
+
+            <!-- BACK OF TICKET -->
+
+            <div class="ticket-back">
+
+                <div class="ticket-decoration">
+                    🎉 💸 🎉
+                </div>
+
+                <h2>YOU WON!</h2>
+
+                <h1>RM100</h1>
+
+                <p>CASH PRIZE</p>
+
+                <p>CLAIM IN FEBRUARY ❤️</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="tap-hint" id="ticketHint">
+        👆 TAP YOUR TICKET TO REVEAL YOUR PRIZE!
+    </p>
+
+    <div id="ticketMessage"></div>
+
+</div>
+
+</div><script>
 
 /* SETTINGS */
 
 const TEST_MODE = true;
 
-const birthdayDate = new Date("2026-12-26T00:00:00+08:00");
+const birthdayDate =
+    new Date("2026-12-26T00:00:00+08:00");
 
 const anniversaryDate = "2024-01-01";
+
+const gamePhotos = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg"
+];
 
 
 /* PAGE NAVIGATION */
@@ -377,106 +737,159 @@ function showPage(pageId) {
     });
 
     document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+
 }
+
+
+/* FLOATING HEARTS */
+
+function createFloatingLove() {
+
+    const love = document.createElement("div");
+
+    love.className = "floating-heart";
+
+    const hearts = [
+        "❤️", "💕", "💗", "💖", "💘", "💞"
+    ];
+
+    love.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    love.style.left =
+        Math.random() * 100 + "vw";
+
+    love.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    love.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(love);
+
+    setTimeout(() => love.remove(), 10000);
+
+}
+
+setInterval(createFloatingLove, 500);
 
 
 /* COUNTDOWN */
 
-function startCountdown() {
+function checkBirthday() {
 
-    if (TEST_MODE) {
+    const difference =
+        birthdayDate.getTime() - Date.now();
+
+    if (TEST_MODE || difference <= 0) {
+
+        clearInterval(countdownInterval);
+
         showPage("intro");
+
         return;
+
     }
 
-    showPage("countdown");
+    const values = {
 
-    const countdownNumber = document.getElementById("countdownNumber");
+        days: Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        ),
 
-    const interval = setInterval(() => {
+        hours: Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        ),
 
-        const now = new Date();
-        const difference = birthdayDate - now;
+        minutes: Math.floor(
+            (difference / (1000 * 60)) % 60
+        ),
 
-        if (difference <= 0) {
-            clearInterval(interval);
-            showPage("intro");
-            return;
+        seconds: Math.floor(
+            (difference / 1000) % 60
+        )
+
+    };
+
+    for (const id in values) {
+
+        const element = document.getElementById(id);
+
+        const newValue =
+            String(values[id]).padStart(2, "0");
+
+        if (element.textContent !== newValue) {
+
+            element.textContent = newValue;
+
+            element.classList.remove("flip");
+
+            void element.offsetWidth;
+
+            element.classList.add("flip");
+
         }
 
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((difference / (1000 * 60)) % 60);
-        const seconds = Math.floor((difference / 1000) % 60);
+    }
 
-        countdownNumber.innerHTML =
-            `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-    }, 1000);
 }
+
+let countdownInterval =
+    setInterval(checkBirthday, 1000);
+
+checkBirthday();
 
 
 /* FIRST GAME: CATCH MY LOVE */
 
-const gamePhotos = [
-    "images/photo1.jpg",
-    "images/photo2.jpg",
-    "images/photo3.jpg",
-    "images/photo4.jpg",
-    "images/photo5.jpg"
-];
-
 let score = 0;
-let gameTime = 15;
-let gameInterval = null;
-let spawnInterval = null;
+let timeLeft = 15;
+let gameInterval;
+let heartInterval;
 let gameRunning = false;
-
-
-function startGamePage() {
-    showPage("game");
-    startGame();
-}
 
 
 function startGame() {
 
-    clearInterval(gameInterval);
-    clearInterval(spawnInterval);
+    if (gameRunning) return;
 
     score = 0;
-    gameTime = 15;
+    timeLeft = 15;
     gameRunning = true;
 
-    document.getElementById("score").innerText = "0";
-    document.getElementById("timer").innerText = "15";
-    document.getElementById("gameMessage").innerText = "";
-    document.getElementById("gameRetry").style.display = "none";
+    document.getElementById("score").textContent = score;
+    document.getElementById("timer").textContent = timeLeft;
+
+    document.getElementById("gameMessage").textContent =
+        "Catch our pictures as fast as you can! ❤️";
+
+    document.getElementById("startGameButton").style.display =
+        "none";
 
     document.getElementById("gameArea").innerHTML = "";
 
-    spawnInterval = setInterval(createHeart, 700);
+    createHeart();
+
+    heartInterval = setInterval(createHeart, 700);
 
     gameInterval = setInterval(() => {
 
-        gameTime--;
+        timeLeft--;
 
-        document.getElementById("timer").innerText = gameTime;
+        document.getElementById("timer").textContent = timeLeft;
 
-        if (gameTime <= 0) {
-
+        if (timeLeft <= 0) {
             endGame();
-
-            if (score >= 15) {
-                winFirstGame();
-            } else {
-                loseFirstGame();
-            }
         }
 
     }, 1000);
+
 }
 
+
+/* CREATE PHOTO TARGETS */
 
 function createHeart() {
 
@@ -486,14 +899,26 @@ function createHeart() {
 
     const heart = document.createElement("img");
 
-    heart.src = gamePhotos[
-        Math.floor(Math.random() * gamePhotos.length)
-    ];
-
     heart.className = "heart";
 
-    const maxX = area.clientWidth - 60;
-    const maxY = area.clientHeight - 60;
+    const photo =
+        gamePhotos[
+            Math.floor(Math.random() * gamePhotos.length)
+        ];
+
+    heart.src = "images/" + photo;
+
+    heart.style.width = "65px";
+    heart.style.height = "65px";
+    heart.style.objectFit = "cover";
+    heart.style.borderRadius = "50%";
+    heart.style.border = "3px solid white";
+
+    heart.style.boxShadow =
+        "0 3px 10px rgba(0,0,0,0.25)";
+
+    const maxX = area.clientWidth - 75;
+    const maxY = area.clientHeight - 75;
 
     heart.style.left = Math.random() * maxX + "px";
     heart.style.top = Math.random() * maxY + "px";
@@ -504,70 +929,129 @@ function createHeart() {
 
         score++;
 
-        document.getElementById("score").innerText = score;
+        document.getElementById("score").textContent = score;
 
         heart.remove();
 
         if (score >= 15) {
-            endGame();
-            winFirstGame();
+            winGame();
         }
+
     };
 
     area.appendChild(heart);
 
-    setTimeout(() => {
-        heart.remove();
-    }, 1800);
+    setTimeout(() => heart.remove(), 1800);
+
 }
 
 
-function endGame() {
+/* STOP FIRST GAME */
+
+function stopGame() {
 
     gameRunning = false;
 
     clearInterval(gameInterval);
-    clearInterval(spawnInterval);
+    clearInterval(heartInterval);
+
+    document.getElementById("gameArea").innerHTML = "";
+
 }
 
 
-function winFirstGame() {
+/* WIN FIRST GAME */
 
-    endGame();
+function winGame() {
 
-    document.getElementById("gameMessage").innerText =
-        "YEAYYYY! YOU DID IT! ❤️";
+    stopGame();
+
+    document.getElementById("gameMessage").textContent =
+        "YOU DID IT, BABYYYY! ❤️";
 
     setTimeout(() => {
         showPage("envelopePage");
-    }, 1500);
+    }, 1200);
+
 }
 
 
-function loseFirstGame() {
+/* FIRST GAME OVER */
 
-    endGame();
+function endGame() {
 
-    document.getElementById("gameMessage").innerText =
-        "ALAMAKKK! TRY AGAIN SAYANG 😭";
+    if (!gameRunning) return;
 
-    document.getElementById("gameRetry").style.display = "inline-block";
+    stopGame();
+
+    document.getElementById("gameMessage").textContent =
+        "Alaaaa! Tak cukup lagi 😭 Try lagii, bby!";
+
+    const button =
+        document.getElementById("startGameButton");
+
+    button.textContent = "Try Again 💗";
+    button.style.display = "inline-block";
+
 }
 
 
-/* ENVELOPE AND LETTER */
+/* OPEN LETTER */
 
 function openLetter() {
+
     showPage("letter");
+
+    createPhotoConfetti();
+
 }
 
+
+/* PHOTO CONFETTI */
+function createPhotoConfetti() {
+
+    for (let i = 0; i < 35; i++) {
+
+        const photo = document.createElement("img");
+
+        const randomPhoto =
+            gamePhotos[
+                Math.floor(Math.random() * gamePhotos.length)
+            ];
+
+        photo.src = "images/" + randomPhoto;
+
+        photo.className = "photo-confetti";
+
+        photo.style.left = Math.random() * 95 + "vw";
+
+        photo.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        const size = 45 + Math.random() * 35;
+
+        photo.style.width = size + "px";
+        photo.style.height = size + "px";
+
+        document.body.appendChild(photo);
+
+        setTimeout(() => photo.remove(), 6500);
+
+    }
+
+}
+
+
+/* ANNIVERSARY PAGE */
 
 function goToAnniversary() {
+
     showPage("anniversary");
+
 }
 
 
-/* ANNIVERSARY QUIZ */
+/* CHECK ANNIVERSARY ANSWER */
 
 function checkAnniversary() {
 
@@ -578,7 +1062,7 @@ function checkAnniversary() {
         document.getElementById("anniversaryResult");
 
     const nextButton =
-        document.getElementById("finalGameButton");
+        document.getElementById("goToPartnerGameButton");
 
     if (!answer) {
 
@@ -586,152 +1070,188 @@ function checkAnniversary() {
             "Pilih tarikh dulu sayanggg 😭❤️";
 
         return;
+
     }
 
     if (answer === anniversaryDate) {
 
-        result.innerHTML =
-            "YEAYYYY! Nasib baik awak ingattt! ❤️<br>" +
-            "Tapi ada satu last challenge lagi... 😏";
+        result.innerHTML = `
+            YEAYYYY! Nasib baik awak ingattt! ❤️
+            <br><br>
+            Hmmm... ingat dah habis ke?
+            Cepat bbyyy! lagi satu HAHAHAHA
+        `;
 
         nextButton.style.display = "inline-block";
 
     } else {
 
-        result.innerHTML =
-            "SALAHHHH! Cuba ingat balik sayang 😭";
+        result.innerHTML = `
+
+            EXCUSE MEEEE?! BROOO SRS LA!
+
+            <br><br>
+
+            SALAHHHH?!
+
+            <br><br>
+
+            Tak kawan. Kita tak kenal.
+
+            <br>
+
+            BYEEEE. 💔
+
+        `;
 
         nextButton.style.display = "none";
+
     }
+
 }
+    /* FINAL GAME: CHOOSE YOUR PARTNER WISELY */
 
-
-/* FINAL GAME: CHOOSE YOUR PARTNER WISELY */
-
-const correctPhotos = [
-    "images/photo1.jpg",
-    "images/photo2.jpg",
-    "images/photo3.jpg"
+const correctPartnerPhotos = [
+    "photo7.jpg",
+    "photo2.jpg",
+    "photo8.jpg"
 ];
 
-const wrongPhotos = [
-    "images/wrong1.jpg",
-    "images/wrong2.jpg"
+const wrongPartnerPhotos = [
+    "wrong1.jpg",
+    "wrong2.jpg"
 ];
 
-let correctSelected = 0;
-let finalTime = 10;
-let finalTimerInterval = null;
-let gameEnded = false;
+let partnerScore = 0;
+let partnerTimeLeft = 10;
+let partnerTimerInterval = null;
+let partnerGameEnded = false;
 
 
-function startFinalGamePage() {
+function startPartnerGame() {
 
-    showPage("finalGame");
+    showPage("partnerGame");
 
-    startFinalGame();
-}
+    clearInterval(partnerTimerInterval);
+
+    partnerScore = 0;
+    partnerTimeLeft = 10;
+    partnerGameEnded = false;
+
+    document.getElementById("partnerScore").textContent = "0";
+    document.getElementById("partnerTimer").textContent = "10";
+
+    document.getElementById("partnerGameMessage").innerHTML = "";
+
+    document.getElementById("partnerRetryButton").style.display =
+        "none";
+
+    const area =
+        document.getElementById("partnerGameArea");
+
+    area.innerHTML = "";
 
 
-function startFinalGame() {
+    // 3 CORRECT PHOTOS + 2 WRONG PHOTOS
 
-    clearInterval(finalTimerInterval);
+    let allPartnerPhotos = [
 
-    correctSelected = 0;
-    finalTime = 10;
-    gameEnded = false;
-
-    document.getElementById("correctCount").innerText = "0";
-    document.getElementById("finalTimer").innerText = "10";
-    document.getElementById("finalMessage").innerHTML = "";
-
-    document.getElementById("retryButton").style.display = "none";
-
-    const gameArea = document.getElementById("finalGameArea");
-
-    gameArea.innerHTML = "";
-
-    // 3 GAMBAR BETUL + 2 GAMBAR SALAH
-
-    let allPhotos = [
-
-        ...correctPhotos.map(photo => ({
+        ...correctPartnerPhotos.map(photo => ({
             src: photo,
             correct: true
         })),
 
-        ...wrongPhotos.map(photo => ({
+        ...wrongPartnerPhotos.map(photo => ({
             src: photo,
             correct: false
         }))
 
     ];
 
-    // RANDOM SUSUNAN GAMBAR
 
-    allPhotos.sort(() => Math.random() - 0.5);
+    // RANDOMIZE THE FIVE PHOTOS
 
-    // PAPARKAN 5 GAMBAR SERENTAK
+    for (let i = allPartnerPhotos.length - 1; i > 0; i--) {
 
-    allPhotos.forEach(photo => {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [allPartnerPhotos[i], allPartnerPhotos[j]] =
+            [allPartnerPhotos[j], allPartnerPhotos[i]];
+
+    }
+
+
+    // DISPLAY ALL FIVE PHOTOS
+
+    allPartnerPhotos.forEach(photo => {
 
         const img = document.createElement("img");
 
-        img.src = photo.src;
+        img.src = "images/" + photo.src;
 
-        img.className = "final-option";
+        img.className = "partner-option";
+
+        img.alt = "Choose your partner";
 
         img.onclick = function() {
 
-            if (gameEnded || img.dataset.selected === "true") {
-                return;
-            }
+            if (partnerGameEnded) return;
+
+            if (img.dataset.selected === "true") return;
+
+
+            // CORRECT PHOTO
 
             if (photo.correct) {
 
                 img.dataset.selected = "true";
 
-                img.style.border = "4px solid green";
+                img.classList.add("selected");
 
                 img.style.pointerEvents = "none";
 
-                correctSelected++;
+                partnerScore++;
 
-                document.getElementById("correctCount").innerText =
-                    correctSelected;
+                document.getElementById("partnerScore").textContent =
+                    partnerScore;
 
-                // BERJAYA PILIH SEMUA 3 GAMBAR BETUL
 
-                if (correctSelected === 3) {
-                    winFinalGame();
+                // ALL THREE CORRECT PHOTOS SELECTED
+
+                if (partnerScore === 3) {
+
+                    winPartnerGame();
+
                 }
 
             } else {
 
-                // SALAH PILIH = TERUS GAME OVER
+                // WRONG PHOTO = IMMEDIATE GAME OVER
 
-                loseFinalGame();
+                losePartnerGame();
 
             }
 
         };
 
-        gameArea.appendChild(img);
+        area.appendChild(img);
 
     });
 
 
-    // TIMER 10 SAAT
+    // 10 SECOND TIMER
 
-    finalTimerInterval = setInterval(() => {
+    partnerTimerInterval = setInterval(() => {
 
-        finalTime--;
+        partnerTimeLeft--;
 
-        document.getElementById("finalTimer").innerText =
-            finalTime;
+        document.getElementById("partnerTimer").textContent =
+            partnerTimeLeft;
 
-        if (finalTime <= 0) {
-            loseFinalGame();
+        if (partnerTimeLeft <= 0) {
+
+            losePartnerGame();
+
         }
 
     }, 1000);
@@ -739,20 +1259,46 @@ function startFinalGame() {
 }
 
 
-/* FINAL GAME: WIN */
+/* FINAL GAME: WRONG ANSWER */
+function losePartnerGame() {
 
-function winFinalGame() {
+    if (partnerGameEnded) return;
 
-    if (gameEnded) return;
+    partnerGameEnded = true;
 
-    gameEnded = true;
+    clearInterval(partnerTimerInterval);
 
-    clearInterval(finalTimerInterval);
+    document.getElementById("partnerGameArea").innerHTML = "";
 
-    document.getElementById("finalMessage").innerHTML =
-        "ELEHHHH NASIB BAIK BETULLL 😏❤️";
+    document.getElementById("partnerGameMessage").innerHTML = `
+        SRSSSS LAAAA KAU PILIH DIA 💔
+        <br><br>
+        Sampai hati ennn
+        <br><br>
+        CUBA LAGI SEKALI! 😤
+    `;
 
-    document.getElementById("finalGameArea").innerHTML = "";
+    document.getElementById("partnerRetryButton").style.display =
+        "inline-block";
+
+}
+
+
+/* FINAL GAME: TIME UP */
+
+function winPartnerGame() {
+
+    if (partnerGameEnded) return;
+
+    partnerGameEnded = true;
+
+    clearInterval(partnerTimerInterval);
+
+    document.getElementById("partnerGameArea").innerHTML = "";
+
+    document.getElementById("partnerGameMessage").innerHTML = `
+        ELEHHHH NASIB BAIK BETULLL 
+    `;
 
     setTimeout(() => {
 
@@ -761,41 +1307,45 @@ function winFinalGame() {
     }, 2500);
 
 }
-
-
-/* FINAL GAME: GAME OVER */
-
-function loseFinalGame() {
-
-    if (gameEnded) return;
-
-    gameEnded = true;
-
-    clearInterval(finalTimerInterval);
-
-    document.getElementById("finalMessage").innerHTML =
-        "SRSSSS LAAAA AWK PILIH DIA BERBANDING SY 😭💔";
-
-    document.getElementById("finalGameArea").innerHTML = "";
-
-    document.getElementById("retryButton").style.display =
-        "inline-block";
-
-}
-
-
-/* RM100 TICKET FLIP */
+    
+/* REWARD TICKET FLIP */
 
 function flipTicket() {
 
-    document.getElementById("ticket").classList.toggle("flipped");
+    const ticket =
+        document.getElementById("rewardTicket");
+
+    const hint =
+        document.getElementById("ticketHint");
+
+    const message =
+        document.getElementById("ticketMessage");
+
+    ticket.classList.toggle("flipped");
+
+    if (ticket.classList.contains("flipped")) {
+
+        hint.textContent =
+            "HEHEHE SURPRISEEEEE! ❤️";
+
+        message.innerHTML = `
+            YEAYYYYY! MANIS MANIS FOR YOU! ❤️
+            <br>
+            Claim your reward in February!
+        `;
+
+    } else {
+
+        hint.textContent =
+            "👆 TAP YOUR TICKET TO REVEAL YOUR PRIZE!";
+
+        message.innerHTML = "";
+
+    }
 
 }
 
+</script>
 
-/* START WEBSITE */
-
-startCountdown();
-
-</script></body>
+</body>
 </html>
