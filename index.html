@@ -481,7 +481,7 @@ button:active {
         <h1>Catch My Love! 💗</h1>
 
         <p>
-            Catch 15 pictures in 30 seconds
+            Catch 15 pictures in 15 seconds
             to unlock your surprise!
         </p>
 
@@ -828,7 +828,7 @@ checkBirthday();
 /* GAME */
 
 let score = 0;
-let timeLeft = 30;
+let timeLeft = 15;
 let gameInterval;
 let heartInterval;
 let gameRunning = false;
@@ -839,7 +839,7 @@ function startGame() {
     if (gameRunning) return;
 
     score = 0;
-    timeLeft = 30;
+    timeLeft = 15;
     gameRunning = true;
 
     document.getElementById("score").textContent = score;
@@ -966,7 +966,7 @@ function endGame() {
     stopGame();
 
     document.getElementById("gameMessage").textContent =
-        "Alaaaa! Tak cukup lagi 😭 Try again, baby!";
+        "Alaaaa! Tak cukup lagi 😭 Try lagii, bby!";
 
     const button =
         document.getElementById("startGameButton");
