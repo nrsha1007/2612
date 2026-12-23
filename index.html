@@ -293,23 +293,29 @@ button:active {
 }
 
 #finalGameArea {
-    position: relative;
-    width: 100%;
-    max-width: 450px;
-    height: 340px;
-    margin: 20px auto;
-    border: 3px solid #d77e91;
-    border-radius: 18px;
-    overflow: hidden;
-    background-image: url("images/photo6.jpg");
-    background-size: cover;
-    background-position: center;
-
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 8px;
-    padding: 10px;
+    gap: 15px;
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+.final-option {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    border: 3px solid white;
+}
+
+.final-option:active {
+    transform: scale(0.95);
+}
+
+#finalMessage {
+    margin-top: 20px;
+    font-size: 20px;
 }
 
 .memory-option {
@@ -648,47 +654,24 @@ I love you so, so much. ❤️</p>
 
 </div>
 
-</div><!-- PAGE 7: FINAL MEMORY GAME --><div id="finalGame" class="page"><div class="card">
+</div><!-- PAGE 7: FINAL MEMORY GAME -->
+    
+<div id="finalGame" class="page">
+    <h1>CHOOSE YOUR PARTNER WISELY ❤️</h1>
+    <p>Choose the 3 correct pictures!</p>
 
-    <h1>ONE LAST CHALLENGE! ❤️</h1>
-
-    <p>
-        You thought you were getting your present that easily?
-        HAHAHAHA.
-    </p>
-
-    <p>
-        Find the matching picture before time runs out!
-    </p>
-
-    <h3>FIND THIS PHOTO 💗</h3>
-
-    <div id="targetPhotoContainer">
-
-        <img id="targetPhoto" src="" alt="Target Photo">
-
-    </div>
-
-    <div class="game-info">
-
-        <span>❤️ <span id="finalScore">0</span>/15</span>
-
-        <span>⏰ <span id="finalTimer">30</span>s</span>
-
-    </div>
+    <h2>Time: <span id="finalTimer">10</span>s</h2>
+    <h3>Correct: <span id="correctCount">0</span>/3</h3>
 
     <div id="finalGameArea"></div>
 
-    <p id="finalGameMessage" class="small-text">
-        Let's see how well you remember us! 🥺
-    </p>
+    <h2 id="finalMessage"></h2>
 
-    <button id="finalStartButton" onclick="startFinalGame()">
-        Start Final Game 💕
+    <button id="retryButton" onclick="startFinalGame()" style="display:none;">
+        TRY AGAIN ❤️
     </button>
-
 </div>
-
+    
 </div><!-- PAGE 8: REWARD TICKET --><div id="rewardPage" class="page"><div class="card">
 
     <h1>OMG! YOU DID IT! ❤️</h1>
@@ -751,399 +734,9 @@ I love you so, so much. ❤️</p>
 
 </div>
 
-</div><script>
-
-/* SETTINGS */
-
-const TEST_MODE = true;
-
-const birthdayDate =
-    new Date("2026-12-26T00:00:00+08:00");
-
-const anniversaryDate = "2024-01-01";
-
-
-/* FIRST GAME PHOTOS */
-
-const gamePhotos = [
-    "photo1.jpg",
-    "photo2.jpg",
-    "photo3.jpg",
-    "photo4.jpg",
-    "photo5.jpg"
-];
-
-
-/* FINAL GAME PHOTOS */
-
-/* These are the correct photos */
-
-const correctPhotos = [
-    "photo7.jpg",
-    "photo8.jpg",
-    "photo6.jpg"
-];
-
-/* These are the wrong photos */
-
-const wrongPhotos = [
-    "wrong1.jpg",
-    "wrong2.jpg"
-];
-
-
-/* PAGE NAVIGATION */
-
-function showPage(pageId) {
-
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-
-    window.scrollTo(0, 0);
-
-}
-
-
-/* FLOATING HEARTS */
-
-function createFloatingLove() {
-
-    const love = document.createElement("div");
-
-    love.className = "floating-heart";
-
-    const hearts = [
-        "❤️", "💕", "💗", "💖", "💘", "💞"
-    ];
-
-    love.textContent =
-        hearts[Math.floor(Math.random() * hearts.length)];
-
-    love.style.left =
-        Math.random() * 100 + "vw";
-
-    love.style.fontSize =
-        (15 + Math.random() * 25) + "px";
-
-    love.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
-
-    document.body.appendChild(love);
-
-    setTimeout(() => love.remove(), 10000);
-
-}
-
-setInterval(createFloatingLove, 500);
-
-
-/* COUNTDOWN */
-
-function checkBirthday() {
-
-    const difference =
-        birthdayDate.getTime() - Date.now();
-
-    if (TEST_MODE || difference <= 0) {
-
-        clearInterval(countdownInterval);
-
-        showPage("intro");
-
-        return;
-
-    }
-
-    const values = {
-
-        days: Math.floor(
-            difference / (1000 * 60 * 60 * 24)
-        ),
-
-        hours: Math.floor(
-            (difference / (1000 * 60 * 60)) % 24
-        ),
-
-        minutes: Math.floor(
-            (difference / (1000 * 60)) % 60
-        ),
-
-        seconds: Math.floor(
-            (difference / 1000) % 60
-        )
-
-    };
-
-    for (const id in values) {
-
-        const element = document.getElementById(id);
-
-        const newValue =
-            String(values[id]).padStart(2, "0");
-
-        if (element.textContent !== newValue) {
-
-            element.textContent = newValue;
-
-            element.classList.remove("flip");
-
-            void element.offsetWidth;
-
-            element.classList.add("flip");
-
-        }
-
-    }
-
-}
-
-let countdownInterval =
-    setInterval(checkBirthday, 1000);
-
-checkBirthday();
-
-
-/* =================================
-   FIRST GAME: CATCH MY LOVE
-================================= */
-
-let score = 0;
-let timeLeft = 15;
-let gameInterval;
-let heartInterval;
-let gameRunning = false;
-
-
-function startGame() {
-
-    if (gameRunning) return;
-
-    score = 0;
-    timeLeft = 15;
-    gameRunning = true;
-
-    document.getElementById("score").textContent = score;
-    document.getElementById("timer").textContent = timeLeft;
-
-    document.getElementById("gameMessage").textContent =
-        "Catch our pictures as fast as you can! ❤️";
-
-    document.getElementById("startGameButton").style.display =
-        "none";
-
-    document.getElementById("gameArea").innerHTML = "";
-
-    createHeart();
-
-    heartInterval = setInterval(createHeart, 700);
-
-    gameInterval = setInterval(() => {
-
-        timeLeft--;
-
-        document.getElementById("timer").textContent = timeLeft;
-
-        if (timeLeft <= 0) {
-            endGame();
-        }
-
-    }, 1000);
-
-}
-
-
-/* CREATE PHOTO TARGETS */
-
-function createHeart() {
-
-    if (!gameRunning) return;
-
-    const area = document.getElementById("gameArea");
-
-    const heart = document.createElement("img");
-
-    heart.className = "heart";
-
-    const photo =
-        gamePhotos[
-            Math.floor(Math.random() * gamePhotos.length)
-        ];
-
-    heart.src = "images/" + photo;
-
-    heart.style.width = "65px";
-    heart.style.height = "65px";
-    heart.style.objectFit = "cover";
-    heart.style.borderRadius = "50%";
-    heart.style.border = "3px solid white";
-
-    heart.style.boxShadow =
-        "0 3px 10px rgba(0,0,0,0.25)";
-
-    const maxX = area.clientWidth - 75;
-    const maxY = area.clientHeight - 75;
-
-    heart.style.left = Math.random() * maxX + "px";
-    heart.style.top = Math.random() * maxY + "px";
-
-    heart.onclick = function() {
-
-        if (!gameRunning) return;
-
-        score++;
-
-        document.getElementById("score").textContent = score;
-
-        heart.remove();
-
-        if (score >= 15) {
-            winFirstGame();
-        }
-
-    };
-
-    area.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 1800);
-
-}
-
-
-/* STOP FIRST GAME */
-
-function stopGame() {
-
-    gameRunning = false;
-
-    clearInterval(gameInterval);
-    clearInterval(heartInterval);
-
-    document.getElementById("gameArea").innerHTML = "";
-
-}
-
-
-/* FIRST GAME WIN */
-
-function winFirstGame() {
-
-    stopGame();
-
-    document.getElementById("gameMessage").textContent =
-        "YOU DID IT, BABYYYY! ❤️";
-
-    setTimeout(() => {
-
-        showPage("envelopePage");
-
-    }, 1200);
-
-}
-
-
-/* FIRST GAME OVER */
-
-function endGame() {
-
-    stopGame();
-
-    document.getElementById("gameMessage").textContent =
-        "Alaaaa! Tak cukup lagi 😭 Try lagii, bby!";
-
-    const button =
-        document.getElementById("startGameButton");
-
-    button.textContent = "Try Again 💗";
-
-    button.style.display = "inline-block";
-
-}
-
-
-/* OPEN LETTER */
-
-function openLetter() {
-
-    showPage("letter");
-
-    createPhotoConfetti();
-
-}
-
-
-/* PHOTO CONFETTI */
-
-function createPhotoConfetti() {
-
-    for (let i = 0; i < 35; i++) {
-
-        const photo = document.createElement("img");
-
-        const randomPhoto =
-            gamePhotos[
-                Math.floor(Math.random() * gamePhotos.length)
-            ];
-
-        photo.src = "images/" + randomPhoto;
-
-        photo.className = "photo-confetti";
-
-        photo.style.left = Math.random() * 95 + "vw";
-
-        photo.style.animationDelay =
-            Math.random() * 2 + "s";
-
-        const size = 45 + Math.random() * 35;
-
-        photo.style.width = size + "px";
-        photo.style.height = size + "px";
-
-        document.body.appendChild(photo);
-
-        setTimeout(() => photo.remove(), 6500);
-
-    }
-
-}
-
-
-/* =================================
-   ANNIVERSARY QUIZ
-================================= */
-
-function goToAnniversary() {
-
-    showPage("anniversary");
-
-}
-
-
-function checkAnniversary() {
-
-    const answer =
-        document.getElementById("anniversaryAnswer").value;
-
-    const result =
-        document.getElementById("anniversaryResult");
-
-    if (!answer) {
-
-        result.innerHTML =
-            "Pilih tarikh dulu sayanggg 😭❤️";
-
-        return;
-
-    }
-
-    if (answer === anniversaryDate) {
-
-        result.innerHTML = `
-
-            <br><br>
-
+</div>
+    
+        
             <h2>YEAYYYYY! 🥹❤️</h2>
 
             Nasib baik awak ingattt!
@@ -1195,84 +788,381 @@ function checkAnniversary() {
     }
 
 }
+<script>
+
+/* SETTINGS */
+
+const TEST_MODE = true;
+
+const birthdayDate = new Date("2026-12-26T00:00:00+08:00");
+
+const anniversaryDate = "2024-01-01";
 
 
-/* =================================
-   FINAL GAME: MEMORY CHALLENGE
-================================= */
+/* PAGE NAVIGATION */
 
-let finalScore = 0;
-let finalTimeLeft = 30;
+function showPage(pageId) {
 
-let finalGameInterval;
-let refreshInterval;
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
 
-let finalGameRunning = false;
-
-let currentTarget = "";
+    document.getElementById(pageId).classList.add("active");
+}
 
 
-/* OPEN FINAL GAME */
+/* COUNTDOWN */
+
+function startCountdown() {
+
+    if (TEST_MODE) {
+        showPage("intro");
+        return;
+    }
+
+    showPage("countdown");
+
+    const countdownNumber = document.getElementById("countdownNumber");
+
+    const interval = setInterval(() => {
+
+        const now = new Date();
+        const difference = birthdayDate - now;
+
+        if (difference <= 0) {
+            clearInterval(interval);
+            showPage("intro");
+            return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        countdownNumber.innerHTML =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    }, 1000);
+}
+
+
+/* FIRST GAME: CATCH MY LOVE */
+
+const gamePhotos = [
+    "images/photo1.jpg",
+    "images/photo2.jpg",
+    "images/photo3.jpg",
+    "images/photo4.jpg",
+    "images/photo5.jpg"
+];
+
+let score = 0;
+let gameTime = 15;
+let gameInterval = null;
+let spawnInterval = null;
+let gameRunning = false;
+
+
+function startGamePage() {
+    showPage("game");
+    startGame();
+}
+
+
+function startGame() {
+
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+
+    score = 0;
+    gameTime = 15;
+    gameRunning = true;
+
+    document.getElementById("score").innerText = "0";
+    document.getElementById("timer").innerText = "15";
+    document.getElementById("gameMessage").innerText = "";
+    document.getElementById("gameRetry").style.display = "none";
+
+    document.getElementById("gameArea").innerHTML = "";
+
+    spawnInterval = setInterval(createHeart, 700);
+
+    gameInterval = setInterval(() => {
+
+        gameTime--;
+
+        document.getElementById("timer").innerText = gameTime;
+
+        if (gameTime <= 0) {
+
+            endGame();
+
+            if (score >= 15) {
+                winFirstGame();
+            } else {
+                loseFirstGame();
+            }
+        }
+
+    }, 1000);
+}
+
+
+function createHeart() {
+
+    if (!gameRunning) return;
+
+    const area = document.getElementById("gameArea");
+
+    const heart = document.createElement("img");
+
+    heart.src = gamePhotos[
+        Math.floor(Math.random() * gamePhotos.length)
+    ];
+
+    heart.className = "heart";
+
+    const maxX = area.clientWidth - 60;
+    const maxY = area.clientHeight - 60;
+
+    heart.style.left = Math.random() * maxX + "px";
+    heart.style.top = Math.random() * maxY + "px";
+
+    heart.onclick = function() {
+
+        if (!gameRunning) return;
+
+        score++;
+
+        document.getElementById("score").innerText = score;
+
+        heart.remove();
+
+        if (score >= 15) {
+            endGame();
+            winFirstGame();
+        }
+    };
+
+    area.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1800);
+}
+
+
+function endGame() {
+
+    gameRunning = false;
+
+    clearInterval(gameInterval);
+    clearInterval(spawnInterval);
+}
+
+
+function winFirstGame() {
+
+    endGame();
+
+    document.getElementById("gameMessage").innerText =
+        "YEAYYYY! YOU DID IT! ❤️";
+
+    setTimeout(() => {
+        showPage("envelopePage");
+    }, 1500);
+}
+
+
+function loseFirstGame() {
+
+    endGame();
+
+    document.getElementById("gameMessage").innerText =
+        "ALAMAKKK! TRY AGAIN SAYANG 😭";
+
+    document.getElementById("gameRetry").style.display = "inline-block";
+}
+
+
+/* ENVELOPE AND LETTER */
+
+function openLetter() {
+    showPage("letter");
+}
+
+
+function goToAnniversary() {
+    showPage("anniversary");
+}
+
+
+/* ANNIVERSARY QUIZ */
+
+function checkAnniversary() {
+
+    const answer =
+        document.getElementById("anniversaryAnswer").value;
+
+    const result =
+        document.getElementById("anniversaryResult");
+
+    const nextButton =
+        document.getElementById("finalGameButton");
+
+    if (!answer) {
+
+        result.innerHTML =
+            "Pilih tarikh dulu sayanggg 😭❤️";
+
+        return;
+    }
+
+    if (answer === anniversaryDate) {
+
+        result.innerHTML =
+            "YEAYYYY! Nasib baik awak ingattt! ❤️<br>" +
+            "Tapi ada satu last challenge lagi... 😏";
+
+        nextButton.style.display = "inline-block";
+
+    } else {
+
+        result.innerHTML =
+            "SALAHHHH! Cuba ingat balik sayang 😭";
+
+        nextButton.style.display = "none";
+    }
+}
+
+
+/* FINAL GAME: CHOOSE YOUR PARTNER WISELY */
+
+const correctPhotos = [
+    "images/photo8.jpg",
+    "images/photo2.jpg",
+    "images/photo7.jpg"
+];
+
+const wrongPhotos = [
+    "images/wrong1.jpg",
+    "images/wrong2.jpg"
+];
+
+let correctSelected = 0;
+let finalTime = 10;
+let finalTimerInterval = null;
+let gameEnded = false;
+
 
 function startFinalGamePage() {
 
     showPage("finalGame");
 
     startFinalGame();
-
 }
 
 
-/* START FINAL GAME */
-
 function startFinalGame() {
 
-    if (finalGameRunning) return;
+    clearInterval(finalTimerInterval);
 
-    finalScore = 0;
-    finalTimeLeft = 30;
+    correctSelected = 0;
+    finalTime = 10;
+    gameEnded = false;
 
-    finalGameRunning = true;
+    document.getElementById("correctCount").innerText = "0";
+    document.getElementById("finalTimer").innerText = "10";
+    document.getElementById("finalMessage").innerHTML = "";
 
-    document.getElementById("finalScore").textContent =
-        finalScore;
+    document.getElementById("retryButton").style.display = "none";
 
-    document.getElementById("finalTimer").textContent =
-        finalTimeLeft;
+    const gameArea = document.getElementById("finalGameArea");
 
-    document.getElementById("finalGameMessage").textContent =
-        "QUICKKK! Find our matching memories! ❤️";
+    gameArea.innerHTML = "";
 
-    document.getElementById("finalStartButton").style.display =
-        "none";
+    // 3 GAMBAR BETUL + 2 GAMBAR SALAH
 
-    nextMemoryRound();
+    let allPhotos = [
+
+        ...correctPhotos.map(photo => ({
+            src: photo,
+            correct: true
+        })),
+
+        ...wrongPhotos.map(photo => ({
+            src: photo,
+            correct: false
+        }))
+
+    ];
+
+    // RANDOM SUSUNAN GAMBAR
+
+    allPhotos.sort(() => Math.random() - 0.5);
+
+    // PAPARKAN 5 GAMBAR SERENTAK
+
+    allPhotos.forEach(photo => {
+
+        const img = document.createElement("img");
+
+        img.src = photo.src;
+
+        img.className = "final-option";
+
+        img.onclick = function() {
+
+            if (gameEnded || img.dataset.selected === "true") {
+                return;
+            }
+
+            if (photo.correct) {
+
+                img.dataset.selected = "true";
+
+                img.style.border = "4px solid green";
+
+                img.style.pointerEvents = "none";
+
+                correctSelected++;
+
+                document.getElementById("correctCount").innerText =
+                    correctSelected;
+
+                // BERJAYA PILIH SEMUA 3 GAMBAR BETUL
+
+                if (correctSelected === 3) {
+                    winFinalGame();
+                }
+
+            } else {
+
+                // SALAH PILIH = TERUS GAME OVER
+
+                loseFinalGame();
+
+            }
+
+        };
+
+        gameArea.appendChild(img);
+
+    });
 
 
-    /* PHOTOS CHANGE EVERY 700MS */
+    // TIMER 10 SAAT
 
-    refreshInterval = setInterval(() => {
+    finalTimerInterval = setInterval(() => {
 
-        if (finalGameRunning) {
-            nextMemoryRound();
-        }
+        finalTime--;
 
-    }, 700);
+        document.getElementById("finalTimer").innerText =
+            finalTime;
 
-
-    /* TIMER */
-
-    finalGameInterval = setInterval(() => {
-
-        finalTimeLeft--;
-
-        document.getElementById("finalTimer").textContent =
-            finalTimeLeft;
-
-        if (finalTimeLeft <= 0) {
-
-            endFinalGame();
-
+        if (finalTime <= 0) {
+            loseFinalGame();
         }
 
     }, 1000);
@@ -1280,129 +1170,18 @@ function startFinalGame() {
 }
 
 
-/* GENERATE MEMORY OPTIONS */
-
-function nextMemoryRound() {
-
-    if (!finalGameRunning) return;
-
-    const randomCorrect =
-        correctPhotos[
-            Math.floor(Math.random() * correctPhotos.length)
-        ];
-
-    currentTarget = randomCorrect;
-
-    document.getElementById("targetPhoto").src =
-        "images/" + currentTarget;
-
-
-    /*
-       3 matching photos
-       2 wrong photos
-    */
-
-    let options = [
-
-        currentTarget,
-        currentTarget,
-        currentTarget,
-
-        wrongPhotos[0],
-        wrongPhotos[1]
-
-    ];
-
-
-    /* SHUFFLE PHOTOS */
-
-    options.sort(() => Math.random() - 0.5);
-
-
-    const area =
-        document.getElementById("finalGameArea");
-
-    area.innerHTML = "";
-
-
-    options.forEach(photo => {
-
-        const img = document.createElement("img");
-
-        img.src = "images/" + photo;
-
-        img.className = "memory-option";
-
-        img.onclick = function() {
-
-            checkMemoryAnswer(photo, img);
-
-        };
-
-        area.appendChild(img);
-
-    });
-
-}
-
-
-/* CHECK MEMORY ANSWER */
-
-function checkMemoryAnswer(selectedPhoto, element) {
-
-    if (!finalGameRunning) return;
-
-    if (selectedPhoto === currentTarget) {
-
-        finalScore++;
-
-        document.getElementById("finalScore").textContent =
-            finalScore;
-
-        document.getElementById("finalGameMessage").textContent =
-            "CORRECTTT! YOU REMEMBER! 🥹❤️";
-
-        element.classList.add("correct");
-
-
-        if (finalScore >= 15) {
-
-            winFinalGame();
-
-        }
-
-    } else {
-
-        element.classList.add("wrong");
-
-        document.getElementById("finalGameMessage").textContent =
-            "WRONGGG! HAHAHA TRY AGAIN! 😭";
-
-    }
-
-}
-
-
-/* STOP FINAL GAME */
-
-function stopFinalGame() {
-
-    finalGameRunning = false;
-
-    clearInterval(finalGameInterval);
-    clearInterval(refreshInterval);
-
-}
-
-
-/* FINAL GAME WIN */
+/* FINAL GAME: WIN */
 
 function winFinalGame() {
 
-    stopFinalGame();
+    if (gameEnded) return;
 
-    document.getElementById("finalGameMessage").textContent =
-        "AWWW! YOU STILL REMEMBER OUR MEMORIES! ❤️";
+    gameEnded = true;
+
+    clearInterval(finalTimerInterval);
+
+    document.getElementById("finalMessage").innerHTML =
+        "ELEHHHH NASIB BAIK BETULLL 😏❤️";
 
     document.getElementById("finalGameArea").innerHTML = "";
 
@@ -1410,78 +1189,48 @@ function winFinalGame() {
 
         showPage("rewardPage");
 
-    }, 1800);
+    }, 2500);
 
 }
 
 
-/* FINAL GAME OVER */
-        
-function endFinalGame() {
+/* FINAL GAME: GAME OVER */
 
-    stopFinalGame();
+function loseFinalGame() {
 
-    document.getElementById("finalGameMessage").textContent =
-        "ALAAAA! NOT FAST ENOUGH! TRY AGAIN! 😭";
+    if (gameEnded) return;
+
+    gameEnded = true;
+
+    clearInterval(finalTimerInterval);
+
+    document.getElementById("finalMessage").innerHTML =
+        "SRSSSS LAAAA AWK PILIH DIA BERBANDING SY 😭💔";
 
     document.getElementById("finalGameArea").innerHTML = "";
 
-    const button =
-        document.getElementById("finalStartButton");
-
-    button.textContent = "Try Again 💗";
-
-    button.style.display = "inline-block";
+    document.getElementById("retryButton").style.display =
+        "inline-block";
 
 }
 
 
-/* =================================
-   REWARD TICKET
-================================= */
+/* RM100 TICKET FLIP */
 
 function flipTicket() {
 
-    const ticket =
-        document.getElementById("rewardTicket");
-
-    ticket.classList.toggle("flipped");
-
-    const hint =
-        document.getElementById("ticketHint");
-
-    const message =
-        document.getElementById("ticketMessage");
-
-    if (ticket.classList.contains("flipped")) {
-
-        hint.textContent =
-            "SURPRISEEEEE! ❤️";
-
-        message.innerHTML = `
-
-            <h2>HAHAHAHA SURPRISE! 🥹❤️</h2>
-
-            RM100 FOR YOU, SAYANG!
-
-            <br>
-
-            Happy Birthday, my love!
-
-        `;
-
-    } else {
-
-        hint.textContent =
-            "👆 TAP YOUR TICKET TO REVEAL YOUR PRIZE!";
-
-        message.innerHTML = "";
-
-    }
+    document.getElementById("ticket").classList.toggle("flipped");
 
 }
 
-</script>
+
+/* START WEBSITE */
+
+startCountdown();
+
+        </script>
+
+    
 
 </body>
 </html>
