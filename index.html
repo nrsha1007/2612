@@ -1,8 +1,7 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Surprise !! 26/12</title><style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Happy Birthday, My Love ❤️</title><style>
 * {
     box-sizing: border-box;
 }
@@ -10,44 +9,31 @@
 body {
     margin: 0;
     font-family: Georgia, serif;
-    background: #fff0f2;
-    color: #854b55;
+    background: #fff0f3;
+    color: #754653;
     text-align: center;
-    overflow-x: hidden;
 }
 
 .page {
     display: none;
     min-height: 100vh;
-    padding: 25px 18px;
-    align-items: center;
+    padding: 35px 20px;
     justify-content: center;
+    align-items: center;
     flex-direction: column;
-    position: relative;
 }
 
 .page.active {
     display: flex;
 }
 
-.card {
-    background: rgba(255,255,255,0.94);
-    padding: 30px 22px;
-    border-radius: 22px;
-    max-width: 500px;
-    width: 100%;
-    box-shadow: 0 8px 25px #9b59621c;
-    position: relative;
-    z-index: 2;
-}
-
 h1 {
-    color: #b65d70;
-    font-size: 29px;
+    color: #c45b78;
+    font-size: 30px;
 }
 
 h2 {
-    color: #b65d70;
+    color: #c45b78;
 }
 
 p {
@@ -56,94 +42,44 @@ p {
 
 button {
     border: none;
-    background: #d77e91;
-    color: white;
     padding: 13px 25px;
-    border-radius: 25px;
-    font-size: 15px;
+    border-radius: 30px;
+    background: #d97894;
+    color: white;
+    font-size: 16px;
     cursor: pointer;
-    margin-top: 15px;
-    font-family: inherit;
+    margin: 10px;
 }
 
-button:active {
-    transform: scale(0.96);
+button:hover {
+    background: #bd5876;
 }
 
-.small-text {
-    font-size: 13px;
-    color: #a77b81;
-}
-
-/* FLOATING HEARTS */
-
-.floating-heart {
-    position: fixed;
-    bottom: -50px;
-    pointer-events: none;
-    z-index: 1;
-    animation: floatingLove linear forwards;
-    opacity: 0.8;
-}
-
-@keyframes floatingLove {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 0.9;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+input {
+    padding: 12px;
+    border: 2px solid #e8a4b6;
+    border-radius: 10px;
+    font-size: 16px;
 }
 
 /* COUNTDOWN */
 
-.countdown-container {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 25px 0;
-    flex-wrap: wrap;
+#countdownNumber {
+    font-size: 55px;
+    color: #c45b78;
 }
 
-.time-box {
-    background: #fffaf7;
-    border: 1px solid #e8c9c5;
-    border-radius: 12px;
-    width: 72px;
-    padding: 14px 5px;
-    box-shadow: 0 5px 12px #875b601c;
+/* INTRO */
+
+.intro-heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
 }
 
-.time-number {
-    font-size: 28px;
-    font-weight: bold;
-    color: #a6535c;
-    display: block;
-}
-
-.time-label {
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: #a47b7d;
-    margin-top: 5px;
-    display: block;
-}
-
-.time-number.flip {
-    animation: flipNumber .3s ease;
-}
-
-@keyframes flipNumber {
-    0% { transform: rotateX(0); }
-    50% { transform: rotateX(90deg); opacity: .3; }
-    100% { transform: rotateX(0); opacity: 1; }
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
 }
 
 /* FIRST GAME */
@@ -151,43 +87,21 @@ button:active {
 #gameArea {
     position: relative;
     width: 100%;
-    max-width: 450px;
-    height: 430px;
-    margin: 20px auto;
-    border: 3px solid #42a7f5;
-    border-radius: 18px;
+    max-width: 400px;
+    height: 350px;
+    border: 3px dashed #e8a4b6;
+    border-radius: 20px;
     overflow: hidden;
-    background-image: url("images/photo6.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-#gameArea::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255,255,255,0.18);
-    pointer-events: none;
+    background: #fff8fa;
 }
 
 .heart {
     position: absolute;
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
     cursor: pointer;
-    user-select: none;
-    z-index: 2;
-    animation: heartPop .3s ease;
-}
-
-@keyframes heartPop {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
-}
-
-.game-info {
-    display: flex;
-    justify-content: space-around;
-    font-weight: bold;
-    font-size: 16px;
+    border-radius: 50%;
 }
 
 /* ENVELOPE */
@@ -195,109 +109,31 @@ button:active {
 .envelope {
     font-size: 100px;
     cursor: pointer;
-    animation: float 2s infinite ease-in-out;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
 }
 
 /* LETTER */
 
-.letter-card {
+.letter-box {
     max-width: 600px;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e8a4b6;
     text-align: left;
-    padding: 30px 23px;
-    line-height: 1.9;
-}
-
-.letter-card h2 {
-    text-align: center;
-}
-
-.letter-card p {
-    white-space: pre-line;
-    font-size: 15px;
-    color: #80515a;
-}
-
-.letter-sign {
-    text-align: right;
-    font-style: italic;
-    margin-top: 30px;
-}
-
-/* PHOTO CONFETTI */
-
-.photo-confetti {
-    position: fixed;
-    width: 65px;
-    height: 65px;
-    object-fit: cover;
-    border: 3px solid white;
-    border-radius: 12px;
-    z-index: 999;
-    pointer-events: none;
-    animation: photoFall 10s linear forwards;
-}
-
-@keyframes photoFall {
-    0% {
-        transform: translateY(-100px) rotate(0deg);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* ANNIVERSARY */
-
-.date-input {
-    padding: 13px;
-    border: 2px solid #e8c9c5;
-    border-radius: 12px;
-    font-size: 16px;
-    margin-top: 15px;
-    background: #fffaf7;
-    color: #a6535c;
-    width: 100%;
-}
-
-#anniversaryResult {
-    margin-top: 22px;
-    font-weight: bold;
     line-height: 1.8;
-    font-size: 16px;
+    white-space: pre-line;
 }
 
-/* FINAL MEMORY GAME */
-
-#targetPhotoContainer {
-    width: 115px;
-    height: 115px;
-    margin: 15px auto;
-    border: 4px solid #e8b4bd;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px #875b6030;
-}
-
-#targetPhoto {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+/* FINAL GAME */
 
 #finalGameArea {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    gap: 12px;
+    width: 100%;
     max-width: 400px;
-    margin: 25px auto;
+    margin: 20px auto;
 }
 
 .final-option {
@@ -305,68 +141,28 @@ button:active {
     height: 150px;
     object-fit: cover;
     border-radius: 15px;
-    cursor: pointer;
     border: 3px solid white;
+    box-shadow: 0 3px 8px #e5a6b7;
+    cursor: pointer;
 }
 
 .final-option:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
 }
 
 #finalMessage {
-    margin-top: 20px;
     font-size: 20px;
-}
-
-.memory-option {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 3px solid white;
-    cursor: pointer;
-    animation: photoAppear .15s ease;
-}
-
-.memory-option:active {
-    transform: scale(.9);
-}
-
-.memory-option.correct {
-    border: 4px solid #4caf50;
-}
-
-.memory-option.wrong {
-    border: 4px solid red;
-    animation: shake .3s;
-}
-
-@keyframes photoAppear {
-    from {
-        transform: scale(.7);
-        opacity: 0;
-    }
-
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+    line-height: 1.6;
+    margin: 20px;
 }
 
 /* REWARD TICKET */
 
 .ticket-container {
     perspective: 1000px;
-    width: 100%;
-    max-width: 330px;
-    height: 190px;
-    margin: 30px auto 15px;
+    width: 280px;
+    height: 160px;
+    margin: 30px auto;
     cursor: pointer;
 }
 
@@ -375,7 +171,7 @@ button:active {
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 1s ease;
+    transition: transform 0.8s;
 }
 
 .ticket.flipped {
@@ -385,410 +181,183 @@ button:active {
 .ticket-front,
 .ticket-back {
     position: absolute;
-    inset: 0;
+    width: 100%;
+    height: 100%;
     backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 18px;
+    border-radius: 20px;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    flex-direction: column;
     border: 3px dashed white;
-    box-shadow: 0 8px 20px #9b596240;
 }
 
 .ticket-front {
-    background: linear-gradient(135deg, #d77e91, #f2a8b6);
+    background: #d97894;
     color: white;
 }
 
 .ticket-back {
-    background: linear-gradient(135deg, #f8dca3, #f3bd69);
-    color: #80501c;
+    background: #f6c5d1;
+    color: #a34260;
     transform: rotateY(180deg);
 }
 
-.ticket-front h2 {
-    color: white;
-    font-size: 24px;
-    margin: 10px;
-}
-
-.ticket-front p {
-    margin: 5px;
-}
-
 .ticket-back h1 {
-    color: #89551b;
-    font-size: 42px;
+    font-size: 45px;
     margin: 5px;
 }
 
-.ticket-back h2 {
-    color: #89551b;
-    margin: 5px;
-}
-
-.ticket-back p {
+.small-text {
     font-size: 13px;
-    margin: 5px;
 }
+</style></head><body><!-- COUNTDOWN --><section id="countdown" class="page">
+    <h1>Something Special Is Coming ❤️</h1>
+    <div id="countdownNumber">3</div>
+    <p>Wait for your special day, sayang.</p>
+</section><!-- INTRO --><section id="intro" class="page">
+    <div class="intro-heart">❤️</div><h1>HAPPY BIRTHDAY, MY LOVE!</h1>
 
-.ticket-decoration {
-    font-size: 30px;
-}
+<p>
+    Today is all about you, my favourite person.
+    <br>
+    But before your surprise...
+    <br>
+    You have to complete a little challenge! 😏
+</p>
 
-.tap-hint {
-    font-size: 13px;
-    color: #a77b81;
-    animation: pulse 1.5s infinite;
-}
+<button onclick="startGamePage()">LET'S GO ❤️</button>
 
-@keyframes pulse {
-    50% { opacity: .4; }
-}
+</section><!-- FIRST GAME --><section id="game" class="page">
+    <h1>Catch My Love ❤️</h1><p>Catch 15 hearts before the time runs out!</p>
 
-#ticketMessage {
-    line-height: 1.8;
-    color: #a6535c;
-    margin-top: 20px;
-}
+<h2>
+    Score: <span id="score">0</span>/15
+</h2>
 
-/* MOBILE */
+<h2>
+    Time: <span id="timer">15</span>s
+</h2>
 
-@media(max-width: 400px) {
+<div id="gameArea"></div>
 
-    h1 {
-        font-size: 25px;
-    }
+<p id="gameMessage"></p>
 
-    .letter-card {
-        padding: 25px 18px;
-    }
+<button id="gameRetry" onclick="startGame()" style="display:none;">
+    TRY AGAIN
+</button>
 
-    #gameArea {
-        height: 380px;
-    }
+</section><!-- ENVELOPE --><section id="envelopePage" class="page">
+    <h1>YOU DID IT! ❤️</h1><p>Someone has a letter for you...</p>
 
-    #finalGameArea {
-        height: 310px;
-    }
-
-    .ticket-container {
-        height: 175px;
-    }
-
-}
-
-</style></head><body><!-- PAGE 1: COUNTDOWN --><div id="countdown" class="page active"><div class="card">
-
-    <h1>Someone's Special Day Is Coming! ❤️</h1>
-
-    <p>Counting down to your special day, my love.</p>
-    <p>26-12-2026 ⭐ 00:00 Am</p>
-
-    <div class="countdown-container">
-
-        <div class="time-box">
-            <span class="time-number" id="days">00</span>
-            <span class="time-label">DAYS</span>
-        </div>
-
-        <div class="time-box">
-            <span class="time-number" id="hours">00</span>
-            <span class="time-label">HOURS</span>
-        </div>
-
-        <div class="time-box">
-            <span class="time-number" id="minutes">00</span>
-            <span class="time-label">MINS</span>
-        </div>
-
-        <div class="time-box">
-            <span class="time-number" id="seconds">00</span>
-            <span class="time-label">SECS</span>
-        </div>
-
-    </div>
-
-    <p class="small-text">
-        A little surprise is waiting for you. 🤍
-    </p>
-
+<div class="envelope" onclick="openLetter()">
+    💌
 </div>
 
-</div><!-- PAGE 2: INTRO --><div id="intro" class="page"><div class="card">
+<p>Tap the envelope to open it.</p>
 
-    <h1>Happy Birthday, My Bbyyyyyy! ❤️</h1>
+</section><!-- BIRTHDAY LETTER --><section id="letter" class="page">
+    <h1>For My Favourite Person ❤️</h1><div class="letter-box">
 
-    <p>
-        Today is all about you.
-        So I've prepared something special.
-    </p>
-
-    <p>
-        But before you get your surprise...
-        you have to complete a little challenge! 🤭
-    </p>
-
-    <button onclick="showPage('game')">
-        Let's Go! 💗
-    </button>
-
-</div>
-
-</div><!-- PAGE 3: FIRST GAME --><div id="game" class="page"><div class="card">
-
-    <h1>Catch My Love! 💗</h1>
-
-    <p>
-        Catch 15 pictures in 15 seconds
-        to unlock your surprise!
-    </p>
-
-    <div class="game-info">
-
-        <span>❤️ <span id="score">0</span>/15</span>
-
-        <span>⏰ <span id="timer">15</span>s</span>
-
-    </div>
-
-    <div id="gameArea"></div>
-
-    <p id="gameMessage" class="small-text">
-        Awak kene cepat tauu!
-    </p>
-
-    <button id="startGameButton" onclick="startGame()">
-        Start Game 💕
-    </button>
-
-</div>
-
-</div><!-- PAGE 4: ENVELOPE --><div id="envelopePage" class="page"><div class="card">
-
-    <h1>YEAYYY! 🥹❤️</h1>
-
-    <p>
-        Congratulations, bbyyy!
-        You've unlocked something special.
-    </p>
-
-    <div class="envelope" onclick="openLetter()">
-        💌
-    </div>
-
-    <p>Tap the envelope to open your letter.</p>
-
-</div>
-
-</div><!-- PAGE 5: BIRTHDAY LETTER --><div id="letter" class="page"><div class="card letter-card">
-
-    <h2>To My Favourite Person ❤️</h2>
-
-    <p>Happy birthday, my babyyyyyy. My sweetest partner, my loved one, my favourite person, my future husband and the future father of my Gibran. My everything. ❤️
+Happy birthday, my babyyyyyy. My sweetest partner, my loved one, my favourite person, my future husband and the future father of my Gibran. My everything. ❤️
 
 Happy birthday, sayang.
 
-Thank you for existing in my life. Thank you for always being there for me, even when you already have so much on your plate. Thank youuu for surviving 2026, even though I know this year hasn't been easy on you and so many things have happened.
+I hope this new chapter of your life brings you endless happiness, good health, success and everything your heart has been wishing for. I hope you always find reasons to smile, even on the days when life gets difficult.
 
-But still, congratulations on completing your 10-month internship journey and finally finishing your degree with a Dean's List achievement. Alhamdulillah. I'm so, so proud of you, sayang. You deserve to be proud of yourself too.
+I am so proud of you and everything you have achieved. I hope you never stop believing in yourself, because I will always believe in you.
 
-I pray that you will always be protected by Him, surrounded by love, and blessed with endless rezeki. I pray that 2027 will be kinder to you and treat you so much better.
+Thank you for being part of my life. Thank you for all the memories, the laughter, the love and even the little moments that might seem ordinary but mean so much to me.
 
-I'm sorry for not always being a good partner and for constantly bebel-ing at you. But one thing for sure, I have always wanted nothing but the best of the best for you. I pray that all your dreams come true. I believe that sooner or later, if something is truly meant for you, it will find its way to you. And I will always believe in you, sayang.
+No matter what happens, I hope we continue choosing each other, growing together and making more beautiful memories. I cannot wait for all the things waiting for us in the future.
 
-I pray that 2027 brings you closer to everything you've been working and praying for. May everything finally fall into place for you.
+I love you, so, so much. ❤️
 
-Saya sayang awak. In every version of you. In every phase, through every high and low. Thank you, yang, sebab ada. Sebab masih ada. And I pray that you will stay with me, not just today or tomorrow, but for as long as life allows us to.
-
-Again, happy birthday, sayang. You deserve every good thing this world has to offer.
-
-I love you so, so much. ❤️</p>
-
-    <div class="letter-sign">
-        Sincerely,<br>
-        mili comel ❤️
-    </div>
-
-    <div style="text-align:center;">
-
-        <button onclick="goToAnniversary()">
-            Continue 💗
-        </button>
-
-    </div>
+Sincerely,
+mili comel ❤️
 
 </div>
 
-</div><!-- PAGE 6: ANNIVERSARY QUIZ --><div id="anniversary" class="page"><div class="card">
+<button onclick="goToAnniversary()">
+    NEXT ❤️
+</button>
 
-    <h1>Waitttt… 🥺</h1>
+</section><!-- ANNIVERSARY QUIZ --><section id="anniversary" class="page">
+    <h1>ONE LITTLE QUESTION ❤️</h1><p>
+    When is our anniversary?
+</p>
 
-    <h2>ada surprise lagi! Hehehe 🤭❤️</h2>
+<input type="date" id="anniversaryAnswer">
 
-    <p>
-        You thought that was all?
-        Not so fast, sayanggg.
-    </p>
+<br>
 
-    <p>One last question...</p>
+<button onclick="checkAnniversary()">
+    SUBMIT ❤️
+</button>
 
-    <h2>Haaa bila tarikh anniversary kita? 💗</h2>
+<h3 id="anniversaryResult"></h3>
 
-    <input
-        type="date"
-        id="anniversaryAnswer"
-        class="date-input"
-    >
+<button
+    id="finalGameButton"
+    onclick="startFinalGamePage()"
+    style="display:none;">
+    ONE LAST CHALLENGE 😏
+</button>
 
+</section><!-- FINAL GAME --><section id="finalGame" class="page">
+    <h1>CHOOSE YOUR PARTNER WISELY ❤️</h1><p>
+    Choose the 3 correct pictures.
     <br>
+    Choose wisely, sayang! 😏
+</p>
 
-    <button onclick="checkAnniversary()">
-        Submit Answer 💌
-    </button>
+<h2>
+    Time: <span id="finalTimer">10</span>s
+</h2>
 
-    <div id="anniversaryResult"></div>
+<h3>
+    Correct: <span id="correctCount">0</span>/3
+</h3>
 
-</div>
+<div id="finalGameArea"></div>
 
-</div><!-- PAGE 7: FINAL MEMORY GAME -->
-    
-<div id="finalGame" class="page">
-    <h1>CHOOSE YOUR PARTNER WISELY ❤️</h1>
-    <p>Choose the 3 correct pictures!</p>
+<h2 id="finalMessage"></h2>
 
-    <h2>Time: <span id="finalTimer">10</span>s</h2>
-    <h3>Correct: <span id="correctCount">0</span>/3</h3>
+<button
+    id="retryButton"
+    onclick="startFinalGame()"
+    style="display:none;">
+    TRY AGAIN ❤️
+</button>
 
-    <div id="finalGameArea"></div>
+</section><!-- REWARD PAGE --><section id="rewardPage" class="page">
+    <h1>CONGRATULATIONS, BABY! ❤️</h1><p>
+    You completed all the challenges!
+    <br>
+    Here's a little something for you.
+</p>
 
-    <h2 id="finalMessage"></h2>
+<div class="ticket-container" onclick="flipTicket()">
+    <div class="ticket" id="ticket">
 
-    <button id="retryButton" onclick="startFinalGame()" style="display:none;">
-        TRY AGAIN ❤️
-    </button>
-</div>
-    
-</div><!-- PAGE 8: REWARD TICKET --><div id="rewardPage" class="page"><div class="card">
+        <div class="ticket-front">
+            <h2>🎟️ SPECIAL TICKET</h2>
+            <p>Tap to claim your reward!</p>
+            <p class="small-text">VALID FOR FEBRUARY ❤️</p>
+        </div>
 
-    <h1>OMG! YOU DID IT! ❤️</h1>
-
-    <p>
-        AWWW! You still remember our memories! 🥹
-    </p>
-
-    <p>
-        Okayyyy, you've officially unlocked your birthday reward!
-    </p>
-
-    <h2>Your Special Reward 🎁</h2>
-
-    <div class="ticket-container" onclick="flipTicket()">
-
-        <div class="ticket" id="rewardTicket">
-
-            <div class="ticket-front">
-
-                <div class="ticket-decoration">
-                    🎟️ ❤️ 🎟️
-                </div>
-
-                <h2>LOVE REWARD</h2>
-
-                <p>A special gift for my BBY.</p>
-
-                <p>Tap to reveal your prize!</p>
-
-                <div class="ticket-decoration">
-                    💌
-                </div>
-
-            </div>
-
-            <div class="ticket-back">
-
-                <div class="ticket-decoration">
-                    🎉 💸 🎉
-                </div>
-
-                <h2>YOU WON!</h2>
-
-                <h1>RM100</h1>
-
-                <p>CASH PRIZE</p>
-
-            </div>
-
+        <div class="ticket-back">
+            <p>YOUR REWARD IS...</p>
+            <h1>RM100</h1>
+            <p>CLAIM IN FEBRUARY ❤️</p>
         </div>
 
     </div>
-
-    <p class="tap-hint" id="ticketHint">
-        👆 TAP YOUR TICKET TO REVEAL YOUR PRIZE!
-    </p>
-
-    <div id="ticketMessage"></div>
-
 </div>
 
-</div>
-    
-        
-            <h2>YEAYYYYY! 🥹❤️</h2>
+<p>Happy birthday once again, my love! ❤️</p>
 
-            Nasib baik awak ingattt!
-
-            <br><br>
-
-            Hmmm... good job, sayanggg.
-
-            <br>
-
-            But waitttt...
-
-            <br>
-
-            Sikit lagi je sebelum awak dapat hadiah.
-
-            <br><br>
-
-            One LAST challenge! 🤭
-
-            <br><br>
-
-            <button onclick="startFinalGamePage()">
-                ONE LAST GAME! 💗
-            </button>
-
-        `;
-
-    } else {
-
-        result.innerHTML = `
-
-            EXCUSE MEEEE?! BROOO SRS LA!
-
-            <br><br>
-
-            SALAHHHH?!
-
-            <br><br>
-
-            Tak kawan. Kita tak kenal.
-
-            <br>
-
-            BYEEEE. 💔
-
-        `;
-
-    }
-
-}
-<script>
+</section><script>
 
 /* SETTINGS */
 
@@ -1040,9 +609,9 @@ function checkAnniversary() {
 /* FINAL GAME: CHOOSE YOUR PARTNER WISELY */
 
 const correctPhotos = [
-    "images/photo8.jpg",
+    "images/photo1.jpg",
     "images/photo2.jpg",
-    "images/photo7.jpg"
+    "images/photo3.jpg"
 ];
 
 const wrongPhotos = [
@@ -1228,11 +797,5 @@ function flipTicket() {
 
 startCountdown();
 
-        </script>
-
-    
-
-</body>
+</script></body>
 </html>
-
-    
